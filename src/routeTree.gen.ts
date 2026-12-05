@@ -20,13 +20,11 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as FindCareRouteImport } from './routes/find-care'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAdminContactRouteImport } from './routes/app.admin-contact'
 import { Route as AppAdminCoursesRouteImport } from './routes/app.admin-courses'
@@ -50,7 +48,6 @@ import { Route as AppReferralsRouteImport } from './routes/app.referrals'
 import { Route as AppSearchRouteImport } from './routes/app.search'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AppJournalIndexRouteImport } from './routes/app.journal.index'
 import { Route as AppJournalNewRouteImport } from './routes/app.journal.new'
 import { Route as LearnCoursesSlugRouteImport } from './routes/learn.courses.$slug'
@@ -111,11 +108,6 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PartnersRoute = PartnersRouteImport.update({
   id: '/partners',
   path: '/partners',
@@ -141,12 +133,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -262,11 +248,6 @@ const LearnSlugRoute = LearnSlugRouteImport.update({
   path: '/learn/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AppJournalIndexRoute = AppJournalIndexRouteImport.update({
   id: '/journal/',
   path: '/journal/',
@@ -301,13 +282,11 @@ export interface FileRoutesByFullPath {
   '/features': typeof FeaturesRoute
   '/find-care': typeof FindCareRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
@@ -331,7 +310,6 @@ export interface FileRoutesByFullPath {
   '/learn/$slug': typeof LearnSlugRoute
   '/app/': typeof AppIndexRoute
   '/learn/': typeof LearnIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal/': typeof AppJournalIndexRoute
@@ -348,13 +326,11 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/find-care': typeof FindCareRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
@@ -378,7 +354,6 @@ export interface FileRoutesByTo {
   '/learn/$slug': typeof LearnSlugRoute
   '/app': typeof AppIndexRoute
   '/learn': typeof LearnIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal': typeof AppJournalIndexRoute
@@ -397,13 +372,11 @@ export interface FileRoutesById {
   '/features': typeof FeaturesRoute
   '/find-care': typeof FindCareRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
@@ -427,7 +400,6 @@ export interface FileRoutesById {
   '/learn/$slug': typeof LearnSlugRoute
   '/app/': typeof AppIndexRoute
   '/learn/': typeof LearnIndexRoute
-  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
   '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal/': typeof AppJournalIndexRoute
@@ -447,13 +419,11 @@ export interface FileRouteTypes {
     | '/features'
     | '/find-care'
     | '/how-it-works'
-    | '/mcp'
     | '/partners'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
-    | '/.well-known/oauth-protected-resource'
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
@@ -477,7 +447,6 @@ export interface FileRouteTypes {
     | '/learn/$slug'
     | '/app/'
     | '/learn/'
-    | '/.lovable/oauth/consent'
     | '/app/journal/new'
     | '/learn/courses/$slug'
     | '/app/journal/'
@@ -494,13 +463,11 @@ export interface FileRouteTypes {
     | '/features'
     | '/find-care'
     | '/how-it-works'
-    | '/mcp'
     | '/partners'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
-    | '/.well-known/oauth-protected-resource'
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
@@ -524,7 +491,6 @@ export interface FileRouteTypes {
     | '/learn/$slug'
     | '/app'
     | '/learn'
-    | '/.lovable/oauth/consent'
     | '/app/journal/new'
     | '/learn/courses/$slug'
     | '/app/journal'
@@ -542,13 +508,11 @@ export interface FileRouteTypes {
     | '/features'
     | '/find-care'
     | '/how-it-works'
-    | '/mcp'
     | '/partners'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
-    | '/.well-known/oauth-protected-resource'
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
@@ -572,7 +536,6 @@ export interface FileRouteTypes {
     | '/learn/$slug'
     | '/app/'
     | '/learn/'
-    | '/.lovable/oauth/consent'
     | '/app/journal/new'
     | '/learn/courses/$slug'
     | '/app/journal/'
@@ -591,16 +554,13 @@ export interface RootRouteChildren {
   FeaturesRoute: typeof FeaturesRoute
   FindCareRoute: typeof FindCareRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  McpRoute: typeof McpRoute
   PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
-  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   LearnSlugRoute: typeof LearnSlugRoute
   LearnIndexRoute: typeof LearnIndexRoute
-  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   LearnCoursesSlugRoute: typeof LearnCoursesSlugRouteWithChildren
 }
 
@@ -683,13 +643,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/partners': {
       id: '/partners'
       path: '/partners'
@@ -723,13 +676,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -893,13 +839,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/app/journal/': {
       id: '/app/journal/'
       path: '/journal'
@@ -1008,17 +947,13 @@ const rootRouteChildren: RootRouteChildren = {
   FeaturesRoute: FeaturesRoute,
   FindCareRoute: FindCareRoute,
   HowItWorksRoute: HowItWorksRoute,
-  McpRoute: McpRoute,
   PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
-  Char91DotwellKnownChar93OauthProtectedResourceRoute:
-    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   LearnSlugRoute: LearnSlugRoute,
   LearnIndexRoute: LearnIndexRoute,
-  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   LearnCoursesSlugRoute: LearnCoursesSlugRouteWithChildren,
 }
 export const routeTree = rootRouteImport
