@@ -28,6 +28,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAdminContactRouteImport } from './routes/app.admin-contact'
 import { Route as AppAdminCoursesRouteImport } from './routes/app.admin-courses'
 import { Route as AppAdminFacilitiesRouteImport } from './routes/app.admin-facilities'
 import { Route as AppAntenatalRouteImport } from './routes/app.antenatal'
@@ -149,6 +150,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminContactRoute = AppAdminContactRouteImport.update({
+  id: '/admin-contact',
+  path: '/admin-contact',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminCoursesRoute = AppAdminCoursesRouteImport.update({
@@ -302,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
@@ -348,6 +355,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
@@ -396,6 +404,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
@@ -445,6 +454,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
@@ -491,6 +501,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
@@ -538,6 +549,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
@@ -727,6 +739,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin-contact': {
+      id: '/app/admin-contact'
+      path: '/admin-contact'
+      fullPath: '/app/admin-contact'
+      preLoaderRoute: typeof AppAdminContactRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/admin-courses': {
       id: '/app/admin-courses'
       path: '/admin-courses'
@@ -913,6 +932,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAdminContactRoute: typeof AppAdminContactRoute
   AppAdminCoursesRoute: typeof AppAdminCoursesRoute
   AppAdminFacilitiesRoute: typeof AppAdminFacilitiesRoute
   AppAntenatalRoute: typeof AppAntenatalRoute
@@ -938,6 +958,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAdminContactRoute: AppAdminContactRoute,
   AppAdminCoursesRoute: AppAdminCoursesRoute,
   AppAdminFacilitiesRoute: AppAdminFacilitiesRoute,
   AppAntenatalRoute: AppAntenatalRoute,

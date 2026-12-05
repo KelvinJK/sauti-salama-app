@@ -257,3 +257,67 @@ export async function uploadContentMedia(
     { method: 'POST', token, body: form },
   );
 }
+
+export type ContactTopic = 'general' | 'partnership' | 'feedback' | 'support';
+
+export type ContactMessageRecord = {
+  id: string;
+  name: string;
+  email: string;
+  topic: ContactTopic;
+  organization: string;
+  message: string;
+  language: 'en' | 'sw';
+  status: 'new' | 'reviewed' | 'archived';
+  createdAt: string;
+};
+
+export async function submitContactMessage(payload: {
+  name: string;
+  email: string;
+  topic: ContactTopic;
+  organization?: string;
+  message: string;
+  language: 'en' | 'sw';
+  website?: string;
+}) {
+  return apiRequest<{ id: string; status: string; autoReplySent?: boolean; createdAt?: string }>(
+    '/contact',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function fetchAdminContactMessages(
+  token: string,
+  status?: 'new' | 'reviewed' | 'archived',
+): Promise<ContactMessageRecord[]> {
+  const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+  return apiRequest<ContactMessageRecord[]>(`/admin/contact${qs}`, { token });
+}
+
+export async function updateAdminContactStatus(
+  token: string,
+  id: string,
+  status: 'new' | 'reviewed' | 'archived',
+) {
+  return apiRequest<ContactMessageRecord>(`/admin/contact/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    token,
+    body: JSON.stringify({ status }),
+  });
+}
+
+export async function replyAdminContactMessage(
+  token: string,
+  id: string,
+  replyMessage: string,
+) {
+  return apiRequest<{ success: boolean }>(`/admin/contact/${encodeURIComponent(id)}/reply`, {
+    method: 'POST',
+    token,
+    body: JSON.stringify({ replyMessage }),
+  });
+}
