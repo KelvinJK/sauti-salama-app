@@ -12,16 +12,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   useEffect(() => {
     let alive = true;
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
-      setUser(session?.user ?? null);
-      setLoading(false);
-      if (event === 'SIGNED_OUT') { void queryClient.cancelQueries(); queryClient.clear(); }
-      void router.invalidate();
-      if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
-    });
-    void supabase.auth.getUser().then(({ data }) => { if (alive) { setUser(data.user); setLoading(false); } });
-    return () => { alive = false; subscription.unsubscribe(); };
+    let subscription: { unsubscribe: () => void } | undefined;
+    try {
+      const authListener = supabase.auth.onAuthStateChange((event, session) => {
+        if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+        setUser(session?.user ?? null);
+        setLoading(false);
+        if (event === 'SIGNED_OUT') { void queryClient.cancelQueries(); queryClient.clear(); }
+        void router.invalidate();
+        if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
+      });
+      subscription = authListener.data.subscription;
+      void supabase.auth.getUser()
+        .then(({ data }) => { if (alive) { setUser(data.user); setLoading(false); } })
+        .catch(() => { if (alive) { setUser(null); setLoading(false); } });
+    } catch {
+      if (alive) { setUser(null); setLoading(false); }
+    }
+    return () => { alive = false; subscription?.unsubscribe(); };
   }, [router, queryClient]);
   return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
 }

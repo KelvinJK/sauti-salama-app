@@ -1,0 +1,259 @@
+export type TipTapNode = {
+  type: string;
+  attrs?: Record<string, unknown>;
+  content?: TipTapNode[];
+  marks?: Array<{ type: string; attrs?: Record<string, unknown> }>;
+  text?: string;
+};
+
+export type TipTapDoc = {
+  type: 'doc';
+  content: TipTapNode[];
+};
+
+export const EMPTY_TIPTAP_DOC: TipTapDoc = {
+  type: 'doc',
+  content: [{ type: 'paragraph' }],
+};
+
+export type CourseTopic = 'reproductive' | 'menstrual' | 'maternal' | 'child' | 'nutrition';
+
+export type CourseSummary = {
+  id: string;
+  slug: string;
+  topic: CourseTopic;
+  titleEn: string;
+  titleSw: string;
+  summaryEn: string;
+  summarySw: string;
+  coverImageUrl: string;
+  coverAltEn: string;
+  coverAltSw: string;
+  estimatedMinutes: number;
+  reviewStatus: 'pending' | 'reviewed' | 'archived';
+  published: boolean;
+  lessonCount?: number;
+  lessons?: LessonSummary[];
+  createdAt: string;
+};
+
+export type LessonSummary = {
+  id: string;
+  courseId?: string;
+  slug: string;
+  orderIndex: number;
+  titleEn: string;
+  titleSw: string;
+  summaryEn: string;
+  summarySw: string;
+  estimatedMinutes: number;
+  contentEn?: TipTapDoc;
+  contentSw?: TipTapDoc;
+};
+
+export type PublicCourseDetail = CourseSummary & {
+  lessons: LessonSummary[];
+};
+
+export type PublicLessonDetail = {
+  course: {
+    id: string;
+    slug: string;
+    topic: CourseTopic;
+    titleEn: string;
+    titleSw: string;
+    reviewStatus: 'pending' | 'reviewed' | 'archived';
+  };
+  lesson: LessonSummary & { contentEn: TipTapDoc; contentSw: TipTapDoc };
+  prevLesson: { slug: string; titleEn: string; titleSw: string } | null;
+  nextLesson: { slug: string; titleEn: string; titleSw: string } | null;
+};
+
+const TOKEN_STORAGE_KEY = 'sauti_api_admin_token';
+
+export function getSautiApiUrl(): string {
+  const configured = import.meta.env['VITE_SAUTI_API_URL'] as string | undefined;
+  return (configured?.trim() || 'http://localhost:3001').replace(/\/+$/, '');
+}
+
+export function resolveMediaUrl(url: string): string {
+  if (!url) return '';
+  if (url.startsWith('/content/media/')) {
+    return `${getSautiApiUrl()}${url}`;
+  }
+  return url;
+}
+
+export function getStoredAdminToken(): string {
+  if (typeof window === 'undefined') return '';
+  return window.sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? '';
+}
+
+export function setStoredAdminToken(token: string): void {
+  if (typeof window === 'undefined') return;
+  if (!token) window.sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+  else window.sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+}
+
+async function apiRequest<T>(
+  path: string,
+  options: RequestInit & { token?: string } = {},
+): Promise<T> {
+  const { token, headers, ...rest } = options;
+  const reqHeaders = new Headers(headers);
+  if (token) reqHeaders.set('Authorization', `Bearer ${token}`);
+  if (rest.body && !(rest.body instanceof FormData) && !reqHeaders.has('Content-Type')) {
+    reqHeaders.set('Content-Type', 'application/json');
+  }
+
+  const res = await fetch(`${getSautiApiUrl()}${path}`, {
+    ...rest,
+    headers: reqHeaders,
+  });
+
+  if (!res.ok) {
+    let message = `Request failed (${res.status})`;
+    try {
+      const errBody = (await res.json()) as { message?: string | string[] };
+      if (Array.isArray(errBody.message)) message = errBody.message[0] ?? message;
+      else if (typeof errBody.message === 'string') message = errBody.message;
+    } catch {
+      // ignore non-json error bodies
+    }
+    throw new Error(message);
+  }
+
+  return (await res.json()) as T;
+}
+
+export async function fetchPublicCourses(topic?: string): Promise<CourseSummary[]> {
+  const qs = topic ? `?topic=${encodeURIComponent(topic)}` : '';
+  return apiRequest<CourseSummary[]>(`/courses${qs}`);
+}
+
+export async function fetchPublicCourse(slug: string): Promise<PublicCourseDetail> {
+  return apiRequest<PublicCourseDetail>(`/courses/${encodeURIComponent(slug)}`);
+}
+
+export async function fetchPublicLesson(
+  courseSlug: string,
+  lessonSlug: string,
+): Promise<PublicLessonDetail> {
+  return apiRequest<PublicLessonDetail>(
+    `/courses/${encodeURIComponent(courseSlug)}/lessons/${encodeURIComponent(lessonSlug)}`,
+  );
+}
+
+export async function loginSautiApi(email: string, password: string) {
+  return apiRequest<{ accessToken: string; refreshToken: string; user: { id: string; email: string } }>(
+    '/auth/login',
+    { method: 'POST', body: JSON.stringify({ email, password }) },
+  );
+}
+
+export async function fetchMyApiRoles(token: string) {
+  return apiRequest<{ roles: string[] }>('/auth/me/roles', { token });
+}
+
+export async function fetchAdminCourses(token: string): Promise<CourseSummary[]> {
+  return apiRequest<CourseSummary[]>('/admin/courses', { token });
+}
+
+export async function createAdminCourse(token: string, payload: Record<string, unknown>) {
+  return apiRequest<CourseSummary>('/admin/courses', {
+    method: 'POST',
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateAdminCourse(
+  token: string,
+  id: string,
+  payload: Record<string, unknown>,
+) {
+  return apiRequest<CourseSummary>(`/admin/courses/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function reviewAdminCourse(
+  token: string,
+  id: string,
+  payload: { reviewStatus: 'pending' | 'reviewed' | 'archived'; published?: boolean },
+) {
+  return apiRequest<CourseSummary>(`/admin/courses/${encodeURIComponent(id)}/review`, {
+    method: 'PATCH',
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteAdminCourse(token: string, id: string) {
+  return apiRequest<{ success: boolean }>(`/admin/courses/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export async function createAdminLesson(
+  token: string,
+  courseId: string,
+  payload: Record<string, unknown>,
+) {
+  return apiRequest<LessonSummary>(`/admin/courses/${encodeURIComponent(courseId)}/lessons`, {
+    method: 'POST',
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function updateAdminLesson(
+  token: string,
+  lessonId: string,
+  payload: Record<string, unknown>,
+) {
+  return apiRequest<LessonSummary>(`/admin/lessons/${encodeURIComponent(lessonId)}`, {
+    method: 'PATCH',
+    token,
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function reorderAdminLessons(token: string, courseId: string, lessonIds: string[]) {
+  return apiRequest<{ success: boolean }>(
+    `/admin/courses/${encodeURIComponent(courseId)}/lessons/reorder`,
+    {
+      method: 'PATCH',
+      token,
+      body: JSON.stringify({ lessonIds }),
+    },
+  );
+}
+
+export async function deleteAdminLesson(token: string, lessonId: string) {
+  return apiRequest<{ success: boolean }>(`/admin/lessons/${encodeURIComponent(lessonId)}`, {
+    method: 'DELETE',
+    token,
+  });
+}
+
+export async function uploadContentMedia(
+  token: string,
+  file: File,
+  meta?: { altEn?: string; altSw?: string; captionEn?: string; captionSw?: string },
+) {
+  const form = new FormData();
+  form.append('file', file);
+  if (meta?.altEn) form.append('altEn', meta.altEn);
+  if (meta?.altSw) form.append('altSw', meta.altSw);
+  if (meta?.captionEn) form.append('captionEn', meta.captionEn);
+  if (meta?.captionSw) form.append('captionSw', meta.captionSw);
+
+  return apiRequest<{ id: string; url: string; mimeType: string; sizeBytes: number }>(
+    '/admin/content/media',
+    { method: 'POST', token, body: form },
+  );
+}

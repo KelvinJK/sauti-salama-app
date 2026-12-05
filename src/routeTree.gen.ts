@@ -28,6 +28,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAdminCoursesRouteImport } from './routes/app.admin-courses'
 import { Route as AppAdminFacilitiesRouteImport } from './routes/app.admin-facilities'
 import { Route as AppAntenatalRouteImport } from './routes/app.antenatal'
 import { Route as AppAssistantRouteImport } from './routes/app.assistant'
@@ -51,6 +52,8 @@ import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AppJournalIndexRouteImport } from './routes/app.journal.index'
 import { Route as AppJournalNewRouteImport } from './routes/app.journal.new'
+import { Route as LearnCoursesSlugRouteImport } from './routes/learn.courses.$slug'
+import { Route as LearnCoursesSlugLessonSlugRouteImport } from './routes/learn.courses.$slug.$lessonSlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -146,6 +149,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminCoursesRoute = AppAdminCoursesRouteImport.update({
+  id: '/admin-courses',
+  path: '/admin-courses',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminFacilitiesRoute = AppAdminFacilitiesRouteImport.update({
@@ -263,6 +271,17 @@ const AppJournalNewRoute = AppJournalNewRouteImport.update({
   path: '/journal/new',
   getParentRoute: () => AppRoute,
 } as any)
+const LearnCoursesSlugRoute = LearnCoursesSlugRouteImport.update({
+  id: '/learn/courses/$slug',
+  path: '/learn/courses/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnCoursesSlugLessonSlugRoute =
+  LearnCoursesSlugLessonSlugRouteImport.update({
+    id: '/$lessonSlug',
+    path: '/$lessonSlug',
+    getParentRoute: () => LearnCoursesSlugRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -283,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
@@ -306,7 +326,9 @@ export interface FileRoutesByFullPath {
   '/learn/': typeof LearnIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
+  '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal/': typeof AppJournalIndexRoute
+  '/learn/courses/$slug/$lessonSlug': typeof LearnCoursesSlugLessonSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -326,6 +348,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
@@ -349,7 +372,9 @@ export interface FileRoutesByTo {
   '/learn': typeof LearnIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
+  '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal': typeof AppJournalIndexRoute
+  '/learn/courses/$slug/$lessonSlug': typeof LearnCoursesSlugLessonSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -371,6 +396,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
@@ -394,7 +420,9 @@ export interface FileRoutesById {
   '/learn/': typeof LearnIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/app/journal/new': typeof AppJournalNewRoute
+  '/learn/courses/$slug': typeof LearnCoursesSlugRouteWithChildren
   '/app/journal/': typeof AppJournalIndexRoute
+  '/learn/courses/$slug/$lessonSlug': typeof LearnCoursesSlugLessonSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -417,6 +445,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
     | '/app/assistant'
@@ -440,7 +469,9 @@ export interface FileRouteTypes {
     | '/learn/'
     | '/.lovable/oauth/consent'
     | '/app/journal/new'
+    | '/learn/courses/$slug'
     | '/app/journal/'
+    | '/learn/courses/$slug/$lessonSlug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -460,6 +491,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
     | '/app/assistant'
@@ -483,7 +515,9 @@ export interface FileRouteTypes {
     | '/learn'
     | '/.lovable/oauth/consent'
     | '/app/journal/new'
+    | '/learn/courses/$slug'
     | '/app/journal'
+    | '/learn/courses/$slug/$lessonSlug'
   id:
     | '__root__'
     | '/'
@@ -504,6 +538,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/oauth-protected-resource'
+    | '/app/admin-courses'
     | '/app/admin-facilities'
     | '/app/antenatal'
     | '/app/assistant'
@@ -527,7 +562,9 @@ export interface FileRouteTypes {
     | '/learn/'
     | '/.lovable/oauth/consent'
     | '/app/journal/new'
+    | '/learn/courses/$slug'
     | '/app/journal/'
+    | '/learn/courses/$slug/$lessonSlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -552,6 +589,7 @@ export interface RootRouteChildren {
   LearnSlugRoute: typeof LearnSlugRoute
   LearnIndexRoute: typeof LearnIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  LearnCoursesSlugRoute: typeof LearnCoursesSlugRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -687,6 +725,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/app/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin-courses': {
+      id: '/app/admin-courses'
+      path: '/admin-courses'
+      fullPath: '/app/admin-courses'
+      preLoaderRoute: typeof AppAdminCoursesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/admin-facilities': {
@@ -850,10 +895,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJournalNewRouteImport
       parentRoute: typeof AppRoute
     }
+    '/learn/courses/$slug': {
+      id: '/learn/courses/$slug'
+      path: '/learn/courses/$slug'
+      fullPath: '/learn/courses/$slug'
+      preLoaderRoute: typeof LearnCoursesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/courses/$slug/$lessonSlug': {
+      id: '/learn/courses/$slug/$lessonSlug'
+      path: '/$lessonSlug'
+      fullPath: '/learn/courses/$slug/$lessonSlug'
+      preLoaderRoute: typeof LearnCoursesSlugLessonSlugRouteImport
+      parentRoute: typeof LearnCoursesSlugRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppAdminCoursesRoute: typeof AppAdminCoursesRoute
   AppAdminFacilitiesRoute: typeof AppAdminFacilitiesRoute
   AppAntenatalRoute: typeof AppAntenatalRoute
   AppAssistantRoute: typeof AppAssistantRoute
@@ -878,6 +938,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAdminCoursesRoute: AppAdminCoursesRoute,
   AppAdminFacilitiesRoute: AppAdminFacilitiesRoute,
   AppAntenatalRoute: AppAntenatalRoute,
   AppAssistantRoute: AppAssistantRoute,
@@ -903,6 +964,17 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface LearnCoursesSlugRouteChildren {
+  LearnCoursesSlugLessonSlugRoute: typeof LearnCoursesSlugLessonSlugRoute
+}
+
+const LearnCoursesSlugRouteChildren: LearnCoursesSlugRouteChildren = {
+  LearnCoursesSlugLessonSlugRoute: LearnCoursesSlugLessonSlugRoute,
+}
+
+const LearnCoursesSlugRouteWithChildren =
+  LearnCoursesSlugRoute._addFileChildren(LearnCoursesSlugRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -926,6 +998,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnSlugRoute: LearnSlugRoute,
   LearnIndexRoute: LearnIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  LearnCoursesSlugRoute: LearnCoursesSlugRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

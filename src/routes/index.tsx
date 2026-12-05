@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin, Languages, CalendarHeart, Droplet, Smile, Home as HomeIcon, BookOpen, Activity, HeartHandshake, Menu as MenuIcon } from "lucide-react";
+import { MapPin, Languages } from "lucide-react";
 import mascot from "@/assets/mascot.png";
-import { SiteLayout, Logo } from "@/components/site/SiteLayout";
+import phonePreview from "@/assets/phone-preview.png";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { Features, HowSteps, PrivacyPoints, FaqList, SectionHead } from "@/components/site/sections";
 import { useI18n } from "@/lib/i18n";
 import { SITE_URL } from '@/lib/domains';
@@ -26,27 +27,12 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
 
 function PhonePreview() {
   return (
-    <div className="relative mx-auto w-[270px] rounded-[2.5rem] border-[10px] border-plum bg-background p-4 shadow-soft dark:border-primary/40">
-      <div className="flex items-center justify-between"><Logo /></div>
-      <p className="mt-4 text-sm text-muted-foreground">Habari, Amina 👋</p>
-      <div className="mt-3 rounded-2xl bg-gradient-brand p-4 text-primary-foreground">
-        <p className="text-xs opacity-90">Cycle · day 12</p>
-        <p className="text-lg font-extrabold">Example preview</p>
-      </div>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {[{ i: CalendarHeart, b: "bg-pink" }, { i: Droplet, b: "bg-lavender" }, { i: Smile, b: "bg-mint" }].map(({ i: I, b }, k) => (
-          <div key={k} className={`grid h-16 place-items-center rounded-2xl ${b} shadow-emboss`}><I className="h-6 w-6 text-primary" /></div>
-        ))}
-      </div>
-      <div className="mt-3 rounded-2xl bg-peach p-3 text-xs font-semibold text-foreground">Antenatal visit · reminder</div>
-      <div className="mt-4 flex items-start justify-between border-t border-border pt-3">
-        {[{ i: HomeIcon, l: "Home" }, { i: BookOpen, l: "Learn" }, { i: Activity, l: "Track" }, { i: HeartHandshake, l: "Care" }, { i: MenuIcon, l: "Menu" }].map(({ i: I, l }, k) => (
-          <div key={l} className="flex flex-1 flex-col items-center gap-1">
-            <I className={`h-4 w-4 ${k === 0 ? "text-primary" : "text-muted-foreground"}`} />
-            <span className={`text-[9px] font-bold ${k === 0 ? "text-primary" : "text-muted-foreground"}`}>{l}</span>
-          </div>
-        ))}
-      </div>
+    <div className="relative mx-auto w-[270px] md:w-[300px]">
+      <img
+        src={phonePreview}
+        alt="Sauti Salama app home screen preview"
+        className="h-auto w-full rounded-[2.5rem] drop-shadow-2xl"
+      />
     </div>
   );
 }
