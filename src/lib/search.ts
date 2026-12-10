@@ -3,6 +3,7 @@ import { pregnancyWeeks } from './pregnancy-content';
 import type { Lang } from './i18n';
 import type { Facility } from './facilities';
 import { facilityServiceCopy } from './facilities';
+import type { ApiPregnancyWeek, PublicArticle } from './sauti-api';
 
 export type SearchResultType = 'article' | 'pregnancy' | 'facility' | 'faq';
 
@@ -42,6 +43,8 @@ export function searchContent(
   query: string,
   lang: Lang,
   facilities: Facility[] = [],
+  apiArticles: PublicArticle[] = [],
+  apiWeeks: ApiPregnancyWeek[] = [],
 ): SearchResult[] {
   const q = query.trim();
   if (q.length < 2) return [];
@@ -51,12 +54,14 @@ export function searchContent(
 
   const results: SearchResult[] = [];
 
-  // Articles
-  for (const a of articles) {
-    const title = a.title[lang];
-    const summary = a.summary[lang];
-    const body = a.body[lang].join(' ');
-    let score =
+  // Articles (live API articles first, fallback to bundled articles)
+  const seenSlugs = new Set<string>();
+  for (const a of apiArticles) {
+    seenSlugs.add(a.slug);
+    const title = lang === 'sw' ? a.titleSw : a.titleEn;
+    const summary = lang === 'sw' ? a.summarySw : a.summaryEn;
+    const body = (lang === 'sw' ? a.bodySw : a.bodyEn).join(' ');
+    const score =
       scoreText(queryTokens, title, 4) +
       scoreText(queryTokens, summary, 2) +
       scoreText(queryTokens, body, 1);
@@ -73,12 +78,44 @@ export function searchContent(
     }
   }
 
-  // Pregnancy weeks
-  for (const w of pregnancyWeeks) {
+  for (const a of articles) {
+    if (seenSlugs.has(a.slug)) continue;
+    const title = a.title[lang];
+    const summary = a.summary[lang];
+    const body = a.body[lang].join(' ');
+    const score =
+      scoreText(queryTokens, title, 4) +
+      scoreText(queryTokens, summary, 2) +
+      scoreText(queryTokens, body, 1);
+    if (score > 0) {
+      results.push({
+        type: 'article',
+        id: a.slug,
+        title,
+        snippet: summary,
+        score,
+        to: `/learn/${a.slug}`,
+        meta: a.topic,
+      });
+    }
+  }
+
+  // Pregnancy weeks (live API weeks or bundled fallback)
+  const weeksSource =
+    apiWeeks.length > 0
+      ? apiWeeks.map((w) => ({
+          week: w.week,
+          title: { en: w.titleEn, sw: w.titleSw },
+          summary: { en: w.summaryEn, sw: w.summarySw },
+          tips: { en: w.tipsEn, sw: w.tipsSw },
+        }))
+      : pregnancyWeeks;
+
+  for (const w of weeksSource) {
     const title = w.title[lang];
     const summary = w.summary[lang];
     const tips = w.tips[lang].join(' ');
-    let score =
+    const score =
       scoreText(queryTokens, title, 4) +
       scoreText(queryTokens, summary, 2) +
       scoreText(queryTokens, tips, 1) +

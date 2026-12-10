@@ -11,10 +11,10 @@
 
 ## Needs owner input / approval
 
-- [ ] **Supabase production settings**
-  - Set Site URL to `https://app.sautisalama.health`
-  - Add redirect allow-list entries for the production domain
-  - Confirm auth email templates if using email signup
+- [ ] **Sauti API production settings**
+  - Set `APP_URL` to `https://app.sautisalama.health` and `CORS_ORIGIN` to the web origin(s)
+  - Configure `DATABASE_URL` (PostgreSQL >= 15 for Prisma 8), `JWT_SECRET`, and `RESEND_API_KEY`
+  - Configure `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` if using Google sign-in
 
 - [ ] **Test account**
   - Create one real user via signup so export + account deletion can be verified end-to-end

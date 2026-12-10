@@ -9,9 +9,9 @@ import { useI18n } from '@/lib/i18n';
 import { appSeo as seo } from '@/lib/seo';
 import { searchContent, type SearchResult } from '@/lib/search';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
 import { SHOW_EXAMPLE_FACILITIES } from '@/lib/feature-flags';
-import type { Facility } from '@/lib/facilities';
+import { fetchPublicFacilities } from '@/lib/facilities';
+import { fetchPregnancyWeeks, fetchPublicArticles } from '@/lib/sauti-api';
 
 export const Route = createFileRoute('/app/search')({
   staticData: { sitemap: false },
@@ -40,17 +40,24 @@ function SearchPage() {
 
   const { data: facilities = [] } = useQuery({
     queryKey: ['facilities-for-search'],
-    queryFn: async () => {
-      let q = supabase.from('facilities').select('*').order('name');
-      if (!SHOW_EXAMPLE_FACILITIES) q = q.eq('is_example', false);
-      const { data } = await q;
-      return (data ?? []) as Facility[];
-    },
+    queryFn: () => fetchPublicFacilities(SHOW_EXAMPLE_FACILITIES),
+  });
+
+  const { data: apiArticles = [] } = useQuery({
+    queryKey: ['public-articles'],
+    queryFn: () => fetchPublicArticles(),
+    retry: false,
+  });
+
+  const { data: apiWeeks = [] } = useQuery({
+    queryKey: ['pregnancy-weeks'],
+    queryFn: () => fetchPregnancyWeeks(),
+    retry: false,
   });
 
   const results = useMemo(
-    () => searchContent(query, lang, facilities),
-    [query, lang, facilities],
+    () => searchContent(query, lang, facilities, apiArticles, apiWeeks),
+    [query, lang, facilities, apiArticles, apiWeeks],
   );
 
   return (

@@ -8,9 +8,8 @@ import { Input } from '@/components/ui/input';
 import { useAppText } from '@/lib/app-copy';
 import { useAppAuth } from '@/components/app/AuthProvider';
 import { appSeo as seo } from '@/lib/seo';
-import { supabase } from '@/integrations/supabase/client';
-import { hasRole } from '@/lib/admin.functions';
-import { facilitySchema, facilityServices, facilityServiceCopy, type Facility, type FacilityService } from '@/lib/facilities';
+import { hasRole } from '@/lib/account-api';
+import { createFacility, deleteFacility, facilitySchema, facilityServices, facilityServiceCopy, fetchAdminFacilities, setFacilityVerified, type FacilityService } from '@/lib/facilities';
 
 export const Route = createFileRoute('/app/admin-facilities')({ staticData: { sitemap: false },
   head: () => seo('Manage facilities', 'Admin review and verification of care directory listings.'),
@@ -29,18 +28,14 @@ function AdminFacilities() {
   const { data: role, isLoading: roleLoading } = useQuery({
     queryKey: ['is-admin', user?.id],
     enabled: Boolean(user),
-    queryFn: async () => (await hasRole({ data: { role: 'admin' } })).allowed,
+    queryFn: () => hasRole('admin'),
   });
 
   const { data: facilities, isLoading } = useQuery({
     queryKey: ['admin-facilities'],
     enabled: role === true,
-    queryFn: async () => {
-      // Admin policy allows reading unverified rows too.
-      const { data, error } = await supabase.from('facilities').select('*').order('created_at', { ascending: false });
-      if (error) throw error;
-      return data as Facility[];
-    },
+    // The admin endpoint includes unverified rows, newest first.
+    queryFn: fetchAdminFacilities,
   });
 
   const refresh = () => {
@@ -52,8 +47,7 @@ function AdminFacilities() {
     mutationFn: async () => {
       const parsed = facilitySchema.safeParse(form);
       if (!parsed.success) throw new Error(text('Fill in the name, district, region and at least one service.', 'Jaza jina, wilaya, mkoa na angalau huduma moja.'));
-      const { error } = await supabase.from('facilities').insert(parsed.data);
-      if (error) throw new Error(text('The facility was not saved. Please try again.', 'Kituo hakikuhifadhiwa. Tafadhali jaribu tena.'));
+      try { await createFacility(parsed.data); } catch { throw new Error(text('The facility was not saved. Please try again.', 'Kituo hakikuhifadhiwa. Tafadhali jaribu tena.')); }
     },
     onSuccess: () => { setForm(emptyForm); setFormError(''); refresh(); toast.success(text('Facility saved.', 'Kituo kimehifadhiwa.')); },
     onError: (e) => setFormError(e instanceof Error ? e.message : text('The facility was not saved.', 'Kituo hakikuhifadhiwa.')),
@@ -61,8 +55,7 @@ function AdminFacilities() {
 
   const setVerified = useMutation({
     mutationFn: async ({ id, verified }: { id: string; verified: boolean }) => {
-      const { error } = await supabase.from('facilities').update({ verified }).eq('id', id);
-      if (error) throw new Error(text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.'));
+      try { await setFacilityVerified(id, verified); } catch { throw new Error(text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.')); }
     },
     onSuccess: () => refresh(),
     onError: (e) => toast.error(e instanceof Error ? e.message : text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.')),
@@ -70,8 +63,7 @@ function AdminFacilities() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('facilities').delete().eq('id', id);
-      if (error) throw new Error(text('The facility was not deleted.', 'Kituo hakikufutwa.'));
+      try { await deleteFacility(id); } catch { throw new Error(text('The facility was not deleted.', 'Kituo hakikufutwa.')); }
     },
     onSuccess: () => refresh(),
     onError: (e) => toast.error(e instanceof Error ? e.message : text('The facility was not deleted.', 'Kituo hakikufutwa.')),

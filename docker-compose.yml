@@ -3,11 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      # Public browser values baked into the client bundle (read from .env).
       args:
-        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
-        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
-        VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID}
+        VITE_SAUTI_API_URL: ${VITE_SAUTI_API_URL:-http://localhost:3001}
     container_name: sauti-salama
     restart: unless-stopped
     ports:
@@ -24,18 +21,6 @@ services:
       retries: 3
       start_period: 10s
 
-  # Optional: add Mentora Tanzania as a second service if you containerize it.
-  # Uncomment and adjust the build/image and port once Mentora has its own Dockerfile.
-  #
-  # mentora:
-  #   image: mentora-tanzania:latest   # or build: ./mentora
-  #   container_name: mentora
-  #   restart: unless-stopped
-  #   ports:
-  #     - "8080:80"
-  #   # volumes, env, etc.
-
-# Optional shared network if you want Nginx on the host or in another container to reach both
 networks:
   default:
     name: sauti-mentora-net

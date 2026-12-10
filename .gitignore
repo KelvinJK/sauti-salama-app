@@ -34,8 +34,7 @@ dist-ssr
 # Vercel build output
 .vercel
 
-# Local environment and Supabase CLI state
+# Local environment
 .env
 .env.local
-supabase/.temp/
-supabase/.branches/
+.gstack/

@@ -1,36 +1,37 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { User } from '@supabase/supabase-js';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
-import { supabase } from '@/integrations/supabase/client';
+import { consumeOAuthFragment, getSession, subscribeSession, type SessionUser } from '@/lib/api-session';
 
-const AuthContext = createContext<{ user: User | null; loading: boolean }>({ user: null, loading: true });
+type AuthState = { user: SessionUser | null; accessToken: string; loading: boolean };
+const AuthContext = createContext<AuthState>({ user: null, accessToken: '', loading: true });
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState<AuthState>({ user: null, accessToken: '', loading: true });
   const router = useRouter();
   const queryClient = useQueryClient();
+  const userId = useRef<string | null>(null);
+
   useEffect(() => {
-    let alive = true;
-    let subscription: { unsubscribe: () => void } | undefined;
-    try {
-      const authListener = supabase.auth.onAuthStateChange((event, session) => {
-        if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
-        setUser(session?.user ?? null);
-        setLoading(false);
-        if (event === 'SIGNED_OUT') { void queryClient.cancelQueries(); queryClient.clear(); }
-        void router.invalidate();
-        if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
-      });
-      subscription = authListener.data.subscription;
-      void supabase.auth.getUser()
-        .then(({ data }) => { if (alive) { setUser(data.user); setLoading(false); } })
-        .catch(() => { if (alive) { setUser(null); setLoading(false); } });
-    } catch {
-      if (alive) { setUser(null); setLoading(false); }
-    }
-    return () => { alive = false; subscription?.unsubscribe(); };
+    // Session storage is browser-only, so the server render stays "loading" until here.
+    consumeOAuthFragment();
+    const sync = () => {
+      const session = getSession();
+      const nextId = session?.user.id ?? null;
+      const changedUser = nextId !== userId.current;
+      const signedOut = userId.current !== null && nextId === null;
+      userId.current = nextId;
+      setState({ user: session?.user ?? null, accessToken: session?.accessToken ?? '', loading: false });
+      if (!changedUser) return; // token refresh only
+      if (signedOut) { void queryClient.cancelQueries(); queryClient.clear(); }
+      void router.invalidate();
+      if (!signedOut) void queryClient.invalidateQueries();
+    };
+    sync();
+    return subscribeSession(sync);
   }, [router, queryClient]);
-  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
+
+  return <AuthContext.Provider value={state}>{children}</AuthContext.Provider>;
 }
+
 export const useAppAuth = () => useContext(AuthContext);

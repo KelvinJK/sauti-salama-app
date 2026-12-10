@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useServerFn } from '@tanstack/react-start';
-import { listRecords, saveRecord, deleteRecord, readProfile } from '@/lib/app.functions';
+import { listRecords, saveRecord, deleteRecord, readProfile } from '@/lib/account-api';
 import { recordSchema, type RecordKind } from '@/lib/app-model';
 import { makeDeviceRecord, mutateDeviceRecords, readDeviceRecords, PRIVATE_LOAD_TIMEOUT_MS, type DeviceRecord } from '@/lib/device-vault';
 import { useAppAuth } from './AuthProvider';
@@ -14,7 +13,7 @@ async function timed<T>(operation: Promise<T>): Promise<T> {
 }
 export function usePrivateRecords(kind: RecordKind) {
   const { user } = useAppAuth(); const vault = useVault();
-  const fetchProfile = useServerFn(readProfile), fetchRecords = useServerFn(listRecords), save = useServerFn(saveRecord), remove = useServerFn(deleteRecord);
+  const fetchProfile = readProfile, fetchRecords = listRecords, save = saveRecord, remove = deleteRecord;
   const profile = useQuery({ queryKey: ['profile', user?.id], queryFn: () => timed(fetchProfile()), enabled: !!user, retry: false });
   const registered = !!profile.data?.birth_date && !!profile.data?.terms_accepted_at;
   const needsPin = !user || kind === 'journal' || kind === 'growth' || kind === 'child';

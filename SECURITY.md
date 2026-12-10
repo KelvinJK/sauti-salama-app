@@ -10,8 +10,8 @@ people's data while investigating. We aim to acknowledge reports within 5 workin
 
 ## Scope
 
-- The web app, its server functions and the `/mcp` endpoint
-- Database migrations and row-level security policies in `supabase/migrations/`
+- The web app and its server functions
+- [sauti-api](../sauti-api): authentication, sessions, access guards and the database schema
 
 ## How data is protected
 

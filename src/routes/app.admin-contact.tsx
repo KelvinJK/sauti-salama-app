@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Archive, CheckCircle2, LogOut, Mail, Send } from 'lucide-react';
 import { toast } from 'sonner';
+import { useAppAuth } from '@/components/app/AuthProvider';
 import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,10 +13,10 @@ import { appSeo as seo } from '@/lib/seo';
 import {
   fetchAdminContactMessages,
   fetchMyApiRoles,
-  getStoredAdminToken,
   loginSautiApi,
   replyAdminContactMessage,
-  setStoredAdminToken,
+  signOut,
+  startSession,
   updateAdminContactStatus,
 } from '@/lib/sauti-api';
 
@@ -28,7 +29,8 @@ export const Route = createFileRoute('/app/admin-contact')({
 function AdminContactInbox() {
   const text = useAppText();
   const queryClient = useQueryClient();
-  const [token, setToken] = useState<string>(() => getStoredAdminToken());
+  // One sign-in for the whole app: the shared API session carries the token.
+  const { accessToken: token, loading: authLoading } = useAppAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
@@ -39,7 +41,7 @@ function AdminContactInbox() {
   const rolesQuery = useQuery({
     queryKey: ['sauti-api-roles', token],
     enabled: Boolean(token),
-    queryFn: () => fetchMyApiRoles(token),
+    queryFn: () => fetchMyApiRoles(),
     retry: false,
   });
 
@@ -57,8 +59,7 @@ function AdminContactInbox() {
     setAuthError('');
     try {
       const res = await loginSautiApi(email.trim(), password);
-      setStoredAdminToken(res.accessToken);
-      setToken(res.accessToken);
+      startSession(res);
       setPassword('');
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Sign-in failed.');
@@ -66,8 +67,7 @@ function AdminContactInbox() {
   }
 
   function handleLogout() {
-    setStoredAdminToken('');
-    setToken('');
+    signOut();
   }
 
   const refresh = () => void queryClient.invalidateQueries({ queryKey: ['admin-contact'] });
@@ -93,6 +93,10 @@ function AdminContactInbox() {
     },
     onError: (err) => toast.error(err instanceof Error ? err.message : 'Could not send reply.'),
   });
+
+  if (authLoading) {
+    return <p className="py-8 text-muted-foreground">{text('Loading…', 'Inapakia…')}</p>;
+  }
 
   if (!token) {
     return (

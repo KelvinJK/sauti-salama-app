@@ -8,8 +8,7 @@ import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
 import { useAppText } from '@/lib/app-copy';
 import { appSeo as seo } from '@/lib/seo';
-import { supabase } from '@/integrations/supabase/client';
-import { facilityServices, facilityServiceCopy, formatPhoneHref, type Facility, type FacilityService } from '@/lib/facilities';
+import { facilityServices, facilityServiceCopy, fetchPublicFacilities, formatPhoneHref, type Facility, type FacilityService } from '@/lib/facilities';
 import { UrgentHelpBanner } from '@/components/app/Safety';
 
 export const Route = createFileRoute('/app/care')({ staticData: { sitemap: false },
@@ -68,13 +67,10 @@ export function CareDirectory() {
 
   const { data: dbFacilities, isLoading, isError, refetch } = useQuery({
     queryKey: ['facilities'],
-    queryFn: async () => {
-      let q = supabase.from('facilities').select('*').order('district').order('name');
-      if (!SHOW_EXAMPLE_FACILITIES) q = q.eq('is_example', false);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data as unknown as Array<Facility & { hours: string; is_example: boolean }>;
-    },
+    queryFn: async () =>
+      (await fetchPublicFacilities(SHOW_EXAMPLE_FACILITIES)).sort(
+        (a, b) => a.district.localeCompare(b.district) || a.name.localeCompare(b.name),
+      ),
   });
   const facilities = (dbFacilities && dbFacilities.length > 0) ? dbFacilities : REAL_FACILITIES;
 

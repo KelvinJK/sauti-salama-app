@@ -7,23 +7,23 @@ This document describes what is stored, where, and how it is protected.
 
 | Data | Where | Who can read it |
 |---|---|---|
-| Email and password hash | Supabase Auth | The user; administrators of the Supabase project |
-| Profile: display name, language, birth date, terms acceptance time | `public.profiles` | Only the owner (row-level security) |
-| Health records: cycle, journal, mood check-ins, pregnancy, antenatal, postnatal, child, growth | `public.health_records` | Only the owner, and only after adult registration with consent |
-| Roles | `public.user_roles` | Only the owner (read-only); assigned server-side, never from user-editable metadata |
-| Facility directory | `public.facilities` | Public (verified entries only); editable by admins |
+| Email and password hash (scrypt), sessions | sauti-api `User` and `AuthToken` tables | The user; database administrators. Password hashes are never returned by the API |
+| Profile: display name, language, birth date, terms acceptance time | `Profile` | Only the owner (API guard) |
+| Health records: cycle, journal, mood check-ins, pregnancy, antenatal, postnatal, child, growth | `HealthRecord` | Only the owner, and only after adult registration with consent |
+| Roles | `UserRole` | Only the owner (read-only); assigned server-side, never from user-editable metadata |
+| Facility directory | `Facility` | Public (verified entries only); editable by admins |
 | Guest records (not signed in) | Encrypted vault in the browser (IndexedDB, AES-GCM, PIN-derived key) | Only on that device; never sent to the server |
 
 ## Safeguards
 
-- **Row-level security** on every personal table; users can only read and change their own rows.
-  Cross-user access is covered by automated checks run before each release.
-- **Adults only**: accounts require age 18+ (enforced by a database trigger), and records can only be saved
+- **Owner-only access**: every API route that returns personal data is scoped to the signed-in user by a guard;
+  users can only read and change their own records. Cross-user access is covered by automated API tests.
+- **Adults only**: accounts require age 18+ (enforced by the API), and records can only be saved
   after adult registration with consent.
-- **Private policy helpers**: the functions used by security policies live in a non-exposed `private` schema
-  and only check the signed-in user.
-- **Secrets stay on the server**: the service role key is used only by the account-deletion server function
-  and is never sent to the browser.
+- **Sessions**: short-lived access tokens (15 minutes) and rotating refresh tokens (30 days). Users can sign out
+  of one device or of every device; signing out revokes the refresh token on the server.
+- **Secrets stay on the server**: database credentials, signing keys and email keys live only on the API host;
+  the web app holds no secrets.
 - **On-device PIN lock** for sensitive records, and automatic re-lock after 5 minutes in the background.
 - **Quick exit** button and urgent-help guidance (112) for users in unsafe situations.
 - **Transport**: HTTPS only in production.
@@ -36,7 +36,7 @@ This document describes what is stored, where, and how it is protected.
 
 ## Hosting and jurisdiction
 
-Production data is stored in a Supabase project in the EU (Ireland, `eu-west-1`).
+Production data is stored in the sauti-api Postgres database. Record its hosting region here once confirmed.
 Operators deploying their own instance choose their own region.
 
 ## Open items
@@ -44,4 +44,4 @@ Operators deploying their own instance choose their own region.
 - Confirm compliance with Tanzania's Personal Data Protection Act, 2022 (registration as a data controller,
   cross-border transfer conditions) with a qualified adviser.
 - Configure a custom email provider so sign-up confirmation and password reset emails can be delivered.
-- Enable leaked-password protection (requires a paid Supabase plan).
+- Add a check against known leaked passwords at sign-up.

@@ -10,7 +10,7 @@ Open source under the [MIT licence](LICENSE).
 - **Learn**: menstrual health, pregnancy week by week, antenatal and postnatal care, nutrition, family planning
 - **Track**: private cycle log, journal, mood check-ins, pregnancy, child profiles and growth
 - **Care**: verified facility directory, urgent-help guidance (emergency number 112), referrals shared only with consent
-- **Privacy**: adults only (18+), row-level security on every private table, data export and account deletion, an optional on-device PIN lock, and a device-only encrypted vault for guests
+- **Privacy**: adults only (18+), owner-only access enforced by the API on every private record, data export and account deletion, an optional on-device PIN lock, and a device-only encrypted vault for guests
 
 ## Stack
 
@@ -18,30 +18,25 @@ Open source under the [MIT licence](LICENSE).
 |---|---|
 | App | TanStack Start, React 19, Vite, Tailwind CSS 4 |
 | Server | Nitro (Node.js); runs on Vercel or any Node/Docker host |
-| Database, auth | [Supabase](https://supabase.com) (open-source Postgres + GoTrue), self-hostable |
-| Migrations | Supabase CLI, SQL files in `supabase/migrations/` |
+| Data, auth | [sauti-api](../sauti-api) (NestJS + Postgres): accounts, sessions, records, facilities, courses |
 | Tests | Vitest |
 
 ## Run it on your computer
 
-Requirements: [Bun](https://bun.sh) 1.3+, [Docker](https://www.docker.com/) running, and the [Supabase CLI](https://supabase.com/docs/guides/cli).
+Requirements: [Bun](https://bun.sh) 1.3+ and a running [sauti-api](../sauti-api) (Postgres + `npm run start:dev`,
+listening on port 3001 with `CORS_ORIGIN=http://localhost:3000` and `APP_URL=http://localhost:3000`).
 
 ```bash
 git clone https://github.com/KelvinJK/sauti-salama-app.git
 cd sauti-salama-app
 bun install
 
-# Start a local Postgres + Supabase stack. All migrations and the
-# facility directory are applied automatically.
-supabase start
-supabase status          # shows API_URL and PUBLISHABLE_KEY
-
-cp .env.example .env     # paste API_URL and PUBLISHABLE_KEY into the four values
+cp .env.example .env     # VITE_SAUTI_API_URL=http://localhost:3001
 bun run dev              # http://localhost:3000
 ```
 
-Local services use ports 54420–54429 so they can run beside other Supabase projects.
-The database UI (Studio) is at http://127.0.0.1:54423. Stop everything with `supabase stop`.
+Outside production the API returns sign-up codes and reset tokens in its responses (`devOtp`, `devResetToken`),
+so you can test accounts without an email provider.
 
 ### Scripts
 
@@ -56,16 +51,10 @@ The database UI (Studio) is at http://127.0.0.1:54423. Stop everything with `sup
 
 ## Database changes
 
-Schema lives in `supabase/migrations/` and is the single source of truth.
+The schema lives in sauti-api (`src/prisma/contract.prisma`); make database changes there.
+Every route that returns personal data must be owner-scoped by an API guard.
 
-```bash
-supabase migration new describe_your_change   # write SQL in the new file
-supabase db reset                              # re-apply everything locally
-supabase db push                               # apply to the linked hosted project
-```
-
-Every table holding personal data must enable row-level security with owner-only policies.
-Helper functions used by policies belong in the non-exposed `private` schema.
+`supabase/` holds the schema of the earlier Supabase version, kept for reference only. Nothing uses it.
 
 ## Deploy
 
@@ -79,7 +68,9 @@ docker compose up -d --build
 ```
 
 Reverse-proxy your domain to port 3000 (example: `nginx/sauti-salama.conf`).
-The `VITE_*` values are compiled into the browser bundle at build time; the others are read at runtime.
+`VITE_SAUTI_API_URL` is compiled into the browser bundle at build time, so rebuild after changing it.
+On the API, set `CORS_ORIGIN` to include this site's origin and `APP_URL` to this site's URL
+(used for password-reset links and the Google sign-in return).
 
 ## Documentation
 
