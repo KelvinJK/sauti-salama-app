@@ -139,16 +139,17 @@ function Footer() {
           </div>
         ))}
       </div>
-      <div className="container-page pointer-events-none flex justify-center pb-4 sm:justify-end md:-mt-12 md:pb-5">
-        <img
-          src={santaSleigh}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          width={728}
-          height={320}
-          className="santa-sleigh-float w-60 select-none drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:w-72 md:w-80 lg:w-96"
-        />
+      <div aria-hidden="true" className="pointer-events-none relative h-28 w-full overflow-hidden sm:h-32 md:-mt-4 md:h-36">
+        <div className="santa-sleigh-flight santa-sleigh-flight-footer absolute left-0 top-2 sm:top-3">
+          <img
+            src={santaSleigh}
+            alt=""
+            loading="lazy"
+            width={728}
+            height={320}
+            className="santa-sleigh-bob h-24 w-auto max-w-none select-none drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:h-28 md:h-32"
+          />
+        </div>
       </div>
       <div className="container-page flex flex-wrap items-center justify-between gap-6 border-t border-footer-border py-7 text-xs text-footer-muted">
         <div>

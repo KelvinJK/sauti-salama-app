@@ -43,7 +43,18 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-gradient-soft">
-        <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2 md:gap-12 md:py-20">
+        <div aria-hidden="true" className="pointer-events-none relative h-28 w-full overflow-hidden sm:h-32 md:h-36">
+          <div className="santa-sleigh-flight santa-sleigh-flight-hero absolute left-0 top-2 sm:top-3">
+            <img
+              src={santaSleigh}
+              alt=""
+              width={728}
+              height={320}
+              className="santa-sleigh-bob h-24 w-auto max-w-none select-none drop-shadow-[0_12px_20px_rgba(32,12,64,0.18)] sm:h-28 md:h-32"
+            />
+          </div>
+        </div>
+        <div className="container-page grid items-center gap-10 pb-16 pt-2 md:grid-cols-2 md:gap-12 md:pb-24 md:pt-4">
           <div>
             <p className="mb-4 inline-block rounded-full bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-secondary shadow-emboss">{t("positioning")}</p>
             <h1 className="text-5xl font-extrabold leading-[1.05] text-plum dark:text-foreground md:text-6xl">
@@ -55,15 +66,7 @@ function Home() {
               <Link to="/how-it-works" className="btn-secondary">{t("hero_cta2")}</Link>
             </div>
           </div>
-          <div className="relative flex flex-col items-center">
-            <img
-              src={santaSleigh}
-              alt=""
-              aria-hidden="true"
-              width={728}
-              height={320}
-              className="santa-sleigh-float pointer-events-none mb-3 w-64 select-none drop-shadow-[0_12px_20px_rgba(32,12,64,0.18)] sm:w-72 md:ml-auto md:w-80 lg:w-[360px]"
-            />
+          <div className="relative flex justify-center">
             <div className="relative">
               <PhonePreview />
               <img src={mascot} alt="Sauti Salama companion" width={1024} height={1024} className="absolute -bottom-6 -left-10 w-28 sm:-left-12 sm:w-32 md:-left-16 md:w-40" />
