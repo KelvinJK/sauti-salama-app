@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, MapPin, ArrowUpRight } from "lucide-react";
 import logo from "@/assets/logo-mark.png";
+import santaSleigh from "@/assets/santa-sleigh.png";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { ThemeToggle } from '@/components/ThemeProvider';
 import { DomainLink } from '@/components/DomainLink';
@@ -12,7 +13,7 @@ import { OFFICE_MAP_URL } from '@/lib/office';
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="Sauti Salama home">
-      <img src={logo} alt="" width={40} height={24} className="h-6 w-auto" />
+      <img src={logo} alt="" width={42} height={32} className="h-8 w-auto" />
       <span className="text-lg font-extrabold tracking-tight text-plum dark:text-foreground">
         Sauti{" "}<span className="text-secondary">Salama</span>
       </span>
@@ -118,7 +119,7 @@ function Footer() {
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="col-span-2 space-y-5 md:col-span-1">
           <Link to="/" className="inline-flex items-center gap-3" aria-label={label('Sauti Salama home', 'Sauti Salama mwanzo')}>
-            <span className="grid h-12 w-16 place-items-center rounded-lg bg-logo-surface"><img src={logo} alt="" width={52} height={32} className="w-12" /></span>
+            <span className="grid h-12 w-16 place-items-center rounded-lg bg-logo-surface"><img src={logo} alt="" width={48} height={37} className="h-9 w-auto" /></span>
             <span className="text-xl font-extrabold">Sauti <span className="text-footer-accent">Salama</span></span>
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-footer-muted">{t("positioning")}</p>
@@ -137,6 +138,17 @@ function Footer() {
           </ul>
           </div>
         ))}
+      </div>
+      <div className="container-page pointer-events-none flex justify-center pb-4 sm:justify-end md:-mt-12 md:pb-5">
+        <img
+          src={santaSleigh}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={728}
+          height={320}
+          className="santa-sleigh-float w-60 select-none drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:w-72 md:w-80 lg:w-96"
+        />
       </div>
       <div className="container-page flex flex-wrap items-center justify-between gap-6 border-t border-footer-border py-7 text-xs text-footer-muted">
         <div>
