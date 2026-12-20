@@ -7,6 +7,14 @@ describe('Production domain split', () => {
     expect(response?.status).toBe(308);
     expect(response?.headers.get('location')).toBe('https://app.sautisalama.health/app/journal/new?mood=calm&x=1');
   });
+  it.each(['/auth', '/auth?next=%2Fapp%2Fcycle', '/reset-password'])('sends sign-in page %s to the app domain so the session lands there', path => {
+    const response = productionRedirect(new Request(`https://sautisalama.health${path}`));
+    expect(response?.status).toBe(308);
+    expect(response?.headers.get('location')).toBe(`https://app.sautisalama.health${path}`);
+  });
+  it('does not treat look-alike paths as sign-in pages', () => {
+    expect(productionRedirect(new Request('https://sautisalama.health/authors'))).toBeUndefined();
+  });
   it('redirects the app root to the welcome page', () => {
     const response = productionRedirect(new Request('https://app.sautisalama.health/?next=care'));
     expect(response?.status).toBe(308);
