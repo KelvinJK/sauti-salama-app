@@ -15,7 +15,7 @@ export function Logo() {
     <Link to="/" className="flex items-center gap-2" aria-label="Sauti Salama home">
       <img src={logo} alt="" width={42} height={32} className="h-8 w-auto" />
       <span className="text-lg font-extrabold tracking-tight text-plum dark:text-foreground">
-        Sauti{" "}<span className="text-secondary">Salama</span>
+        Sauti{" "}<span className="text-secondary-ink">Salama</span>
       </span>
     </Link>
   );

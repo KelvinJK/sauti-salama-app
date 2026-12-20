@@ -53,7 +53,7 @@ function Learn() {
                     </div>
                   )}
                   <div className="p-5">
-                    <div className="flex items-center justify-between text-xs font-semibold text-secondary">
+                    <div className="flex items-center justify-between text-xs font-semibold text-secondary-ink">
                       <span className="uppercase">{c.topic}</span>
                       <span className="inline-flex items-center gap-1 text-muted-foreground">
                         <Clock className="h-3.5 w-3.5" /> {c.estimatedMinutes} min
@@ -73,7 +73,7 @@ function Learn() {
         {articles.map((a) => (
           <article key={a.slug} className="rounded-lg border bg-card p-6">
             <BookOpen className="mb-5 text-primary" />
-            <span className="text-xs font-semibold text-secondary">{t('review_pending')}</span>
+            <span className="text-xs font-semibold text-secondary-ink">{t('review_pending')}</span>
             <h2 className="mt-2 text-xl font-bold">{a.title[lang]}</h2>
             <p className="my-4 text-sm text-muted-foreground">{a.summary[lang]}</p>
             <details>

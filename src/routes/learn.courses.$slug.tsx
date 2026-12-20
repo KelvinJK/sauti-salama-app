@@ -75,7 +75,7 @@ function CourseCoverPage() {
           )}
 
           <div className="p-6 md:p-8">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-secondary">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-secondary-ink">
               <span>{course.topic}</span>
               <span>·</span>
               <span className="inline-flex items-center gap-1 text-muted-foreground">
