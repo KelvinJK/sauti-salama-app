@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Trailing icon">
+<path id="Vector" opacity="0.11" d="M24.75 5.25H11.25C7.10786 5.25 3.75 8.60786 3.75 12.75V26.25C3.75 30.3921 7.10786 33.75 11.25 33.75H24.75C28.8921 33.75 32.25 30.3921 32.25 26.25V12.75C32.25 8.60786 28.8921 5.25 24.75 5.25Z" fill="#786C99"/>
+<path id="Vector_2" d="M24.375 3H11.625C7.06865 3 3.375 6.69365 3.375 11.25V23.625C3.375 28.1813 7.06865 31.875 11.625 31.875H24.375C28.9313 31.875 32.625 28.1813 32.625 23.625V11.25C32.625 6.69365 28.9313 3 24.375 3Z" fill="url(#paint0_linear_0_393)" stroke-width="0.75" stroke="white"/>
+<path id="Vector_3" opacity="0.85" d="M7.5 8.25C9.75 5.5 12.875 4.25 16.875 4.5" stroke-width="1.875" stroke-linecap="round" stroke="white"/>
+<path id="Vector_4" d="M18 7.125V11.25M18 24.75V28.875M7.125 18H11.25M24.75 18H28.875M10.875 10.875L13.875 13.875M22.125 22.125L25.125 25.125M25.125 10.875L22.125 13.875M13.875 22.125L10.875 25.125M18 12.375C16.5082 12.375 15.0774 12.9676 14.0225 14.0225C12.9676 15.0774 12.375 16.5082 12.375 18C12.375 19.4918 12.9676 20.9226 14.0225 21.9775C15.0774 23.0324 16.5082 23.625 18 23.625C19.4918 23.625 20.9226 23.0324 21.9775 21.9775C23.0324 20.9226 23.625 19.4918 23.625 18C23.625 16.5082 23.0324 15.0774 21.9775 14.0225C20.9226 12.9676 19.4918 12.375 18 12.375Z" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" stroke="#7963C9"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_393" x1="3.375" y1="3" x2="32.2476" y2="32.2476" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.34" stop-color="#EAE6FF"/>
+<stop offset="1" stop-color="#EAE6FF"/>
+</linearGradient>
+</defs>
+</svg>

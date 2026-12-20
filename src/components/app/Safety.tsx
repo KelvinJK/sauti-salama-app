@@ -9,7 +9,7 @@ import { useVault } from './VaultProvider';
 
 export function QuickExit() {
   const { lock } = useVault(); const text = useAppText();
-  return <Button variant="outline" className="min-h-11 rounded-full" onClick={() => { lock(); window.location.replace('https://www.google.com'); }}><EyeOff className="size-4" />{text('Quick exit', 'Ondoka haraka')}</Button>;
+  return <Button variant="outline" aria-label={text('Quick exit', 'Ondoka haraka')} className="min-h-11 min-w-11 rounded-full px-3 sm:px-4" onClick={() => { lock(); window.location.replace('https://www.google.com'); }}><EyeOff className="size-4" /><span className="hidden sm:inline">{text('Quick exit', 'Ondoka haraka')}</span></Button>;
 }
 export function UrgentHelpBanner() {
   const text = useAppText(); const [open, setOpen] = useState(false);

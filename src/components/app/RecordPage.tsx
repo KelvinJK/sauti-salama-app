@@ -8,7 +8,6 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Calendar } from '@/components/ui/calendar';
 import { useAppText } from '@/lib/app-copy';
 import { useI18n } from '@/lib/i18n';
 import type { RecordKind } from '@/lib/app-model';
@@ -18,6 +17,8 @@ import { PageTitle } from './AppShell';
 import { usePrivateRecords } from './usePrivateRecords';
 import { MoodPicker } from './MoodPicker';
 import { TrackTabs } from './TrackTabs';
+import { estimateNextPeriod, estimatedDays } from '@/lib/cycle-estimate';
+import { CycleCalendar } from './CycleCalendar';
 import { UrgentHelpBanner } from './Safety';
 
 export function RecordPage({ kind, title, subtitle, initialMood = '', view = 'both' }: { kind: RecordKind; title: [string,string]; subtitle: [string,string]; initialMood?: string; view?: 'both'|'list'|'form' }) {
@@ -31,6 +32,8 @@ export function RecordPage({ kind, title, subtitle, initialMood = '', view = 'bo
   const maternal = kind === 'pregnancy' || kind === 'antenatal' || kind === 'postnatal';
   const rows = records.rows.filter(r => r.title !== CHECK_IN_TITLE).sort((a,b) => b.record_date.localeCompare(a.record_date) || (b.created_at ?? '').localeCompare(a.created_at ?? ''));
   const showForm = view !== 'list', showList = view !== 'form';
+  const periodDates = kind === 'cycle' ? rows.filter(r => r.details['bleeding'] && r.details['bleeding'] !== 'none').map(r => r.record_date) : [];
+  const estimate = kind === 'cycle' && date ? estimateNextPeriod(periodDates, format(new Date(),'yyyy-MM-dd')) : null;
   const moodLabel = (id: string) => { const m = moods.find(x => x[0] === id); return m ? text(m[1], m[2]) : id; };
   async function submit(e: FormEvent) {
     e.preventDefault(); setError(''); setBusy(true);
@@ -56,8 +59,8 @@ export function RecordPage({ kind, title, subtitle, initialMood = '', view = 'bo
     {!records.canSave && !records.loading && <div className="mb-6 border-y py-5"><p>{text('Complete your adult registration to save account records.','Kamilisha usajili wa mtu mzima kuhifadhi kumbukumbu za akaunti.')}</p><Button asChild className="mt-3"><Link to="/app/profile">{text('Complete profile','Kamilisha wasifu')}</Link></Button></div>}
     {records.needsPin && !records.unlocked && records.vault.configured ? <section className="border-y py-8"><LockKeyhole className="mb-3 size-9 text-primary" /><h2 className="mb-4 text-xl font-bold">{text('Your records are locked','Kumbukumbu zako zimefungwa')}</h2><Button onClick={() => { void records.vault.ensureKey().catch(() => undefined); }}>{text('Unlock with PIN','Fungua kwa PIN')}</Button></section> : <>
     {view === 'list' && kind === 'journal' && <Button asChild className="mb-6 h-11"><Link to="/app/journal/new"><Plus />{text('New entry','Ingizo jipya')}</Link></Button>}
-    {showForm && <div className="grid min-w-0 items-start gap-8 lg:grid-cols-2">
-      {kind === 'cycle' && <section className="min-w-0 rounded-lg border bg-card p-3"><Calendar mode="single" weekStartsOn={1} selected={date ? new Date(`${date}T12:00:00`) : undefined} onSelect={d => setDate(d ? format(d,'yyyy-MM-dd') : '')} modifiers={{ logged:rows.map(r => new Date(`${r.record_date}T12:00:00`)), period:rows.filter(r => r.details['bleeding'] && r.details['bleeding'] !== 'none').map(r => new Date(`${r.record_date}T12:00:00`)) }} modifiersClassNames={{ logged:'ring-1 ring-primary rounded-md',period:'bg-pink rounded-md' }} classNames={{ today:'rounded-full bg-primary text-primary-foreground [&_button]:rounded-full [&_button]:bg-primary [&_button]:text-primary-foreground',outside:'text-muted-foreground' }} labels={{ labelDayButton:(d, m) => `${d.getDate()} ${d.toLocaleDateString(lang === 'sw' ? 'sw-TZ':'en-TZ',{month:'long',year:'numeric',weekday:'long'})}${m['today'] ? (lang === 'sw' ? ', leo' : ', today') : ''}${m['selected'] ? (lang === 'sw' ? ', imechaguliwa' : ', selected') : ''}` }} formatters={{ formatCaption:d => d.toLocaleDateString(lang === 'sw' ? 'sw-TZ':'en-TZ',{month:'long',year:'numeric'}), formatWeekdayName:d => ['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()] ?? '' }} className="mx-auto w-full max-w-sm p-1 [--cell-size:2.25rem] sm:p-3 sm:[--cell-size:2.5rem]" /><div className="mt-4 flex flex-wrap gap-4 text-xs"><span className="flex items-center gap-2"><span className="size-3 rounded-full bg-primary" />{text('Today','Leo')}</span><span className="flex items-center gap-2"><span className="size-3 rounded bg-pink" />{text('Period day','Siku ya hedhi')}</span><span className="flex items-center gap-2"><span className="size-3 rounded border border-primary" />{text('Logged day','Siku iliyorekodiwa')}</span></div><p className="mt-3 text-xs text-muted-foreground">{text('No fertility predictions.','Hakuna utabiri wa uzazi.')}</p></section>}
+    {kind === 'cycle' && showForm && (() => { const est = estimate; return <section className="mb-6 rounded-[18px] bg-lavender p-[18px]" aria-labelledby="next-period"><p id="next-period" className="text-[15px] text-muted-foreground">{text('Next period','Hedhi ijayo')}</p><p className="mt-2 text-2xl font-bold leading-tight text-primary dark:text-foreground">{est ? (est.daysUntil === 0 ? text('Possibly today','Huenda leo') : text(`In approximately ${est.daysUntil} days`,`Baada ya takriban siku ${est.daysUntil}`)) : text('Log two periods to see an estimate','Rekodi hedhi mbili kuona makadirio')}</p><p className="mt-2 text-sm text-muted-foreground">{text('Estimate only · Not contraception guidance','Makadirio tu · Si ushauri wa uzazi wa mpango')}</p></section>; })()}{showForm && <div className="grid min-w-0 items-start gap-8 lg:grid-cols-2">
+      {kind === 'cycle' && <CycleCalendar date={date} onDate={setDate} lang={lang} text={text} periodDates={periodDates} loggedDates={rows.map(r => r.record_date)} estimatedDates={estimatedDays(estimate)} />}
       <form onSubmit={submit} className="min-w-0 space-y-5">
         <h2 className="text-xl font-bold">{text(kind === 'child' ? 'Add a child profile':'New record',kind === 'child' ? 'Ongeza wasifu wa mtoto':'Kumbukumbu mpya')}</h2>
         <fieldset disabled={!records.canSave || busy} className="min-w-0 space-y-5 disabled:opacity-60">

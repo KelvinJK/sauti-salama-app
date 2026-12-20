@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SautiIcon / Language">
+<path opacity="0.11" d="M66 14H30C18.9543 14 10 22.9543 10 34V70C10 81.0457 18.9543 90 30 90H66C77.0457 90 86 81.0457 86 70V34C86 22.9543 77.0457 14 66 14Z" fill="#786C99"/>
+<path d="M65 8H31C18.8497 8 9 17.8497 9 30V63C9 75.1503 18.8497 85 31 85H65C77.1503 85 87 75.1503 87 63V30C87 17.8497 77.1503 8 65 8Z" fill="url(#sauti_globe_bg)" stroke-width="2" stroke="white"/>
+<path opacity="0.85" d="M20 22C26 14.6667 34.3333 11.3334 45 12" stroke-width="5" stroke-linecap="round" stroke="white"/>
+<path d="M68 50C68 61.0457 59.0457 70 48 70C36.9543 70 28 61.0457 28 50C28 38.9543 36.9543 30 48 30C59.0457 30 68 38.9543 68 50Z" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" stroke="#735AC6"/>
+<path d="M48 30C42.8645 35.3923 40 42.5535 40 50C40 57.4465 42.8645 64.6077 48 70C53.1355 64.6077 56 57.4465 56 50C56 42.5535 53.1355 35.3923 48 30Z" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" stroke="#735AC6"/>
+<path d="M28 50H68" stroke-width="5.2" stroke-linecap="round" stroke="#735AC6"/>
+</g>
+<defs>
+<linearGradient id="sauti_globe_bg" x1="9" y1="8" x2="85.9936" y2="85.9935" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.34" stop-color="#EEE9FF"/>
+<stop offset="1" stop-color="#EEE9FF"/>
+</linearGradient>
+</defs>
+</svg>

@@ -39,6 +39,7 @@
   --color-pink: var(--pink);
   --color-peach: var(--peach);
   --color-mint: var(--mint);
+  --color-leaf: var(--leaf);
   --color-teal: var(--teal);
   --color-cream: var(--cream);
   --color-site-surface: var(--site-surface);
@@ -79,6 +80,7 @@
   --pink: oklch(0.95 0.03 0);
   --peach: oklch(0.97 0.025 60);
   --mint: oklch(0.95 0.03 165);
+  --leaf: oklch(0.97 0.025 150);
   --teal: oklch(0.6 0.12 175);
   --cream: oklch(0.985 0.012 60);
   --site-surface: oklch(0.975 0.009 290);
@@ -136,6 +138,7 @@
   --pink: oklch(0.38 0.06 0);
   --peach: oklch(0.40 0.055 50);
   --mint: oklch(0.36 0.055 165);
+  --leaf: oklch(0.37 0.05 150);
   --teal: oklch(0.68 0.10 175);
   --cream: oklch(0.20 0.03 300);
   --site-surface: oklch(0.19 0.035 290);
@@ -289,12 +292,6 @@
     left: 50%;
     transform: translate3d(-50%, 0, 0);
   }
-}
-
-[data-slot="calendar"] .rdp-today button {
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--primary-foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

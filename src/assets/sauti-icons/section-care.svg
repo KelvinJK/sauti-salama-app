@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SautiIcon / Care">
+<path id="Vector" opacity="0.11" d="M20.625 4.375H9.375C5.92322 4.375 3.125 7.17322 3.125 10.625V21.875C3.125 25.3268 5.92322 28.125 9.375 28.125H20.625C24.0768 28.125 26.875 25.3268 26.875 21.875V10.625C26.875 7.17322 24.0768 4.375 20.625 4.375Z" fill="#786C99"/>
+<path id="Vector_2" d="M20.3125 2.5H9.6875C5.89054 2.5 2.8125 5.57804 2.8125 9.375V19.6875C2.8125 23.4845 5.89054 26.5625 9.6875 26.5625H20.3125C24.1095 26.5625 27.1875 23.4845 27.1875 19.6875V9.375C27.1875 5.57804 24.1095 2.5 20.3125 2.5Z" fill="url(#paint0_linear_0_723)" stroke-width="0.625" stroke="white"/>
+<path id="Vector_3" opacity="0.85" d="M6.25 6.875C8.125 4.58333 10.7292 3.54167 14.0625 3.75" stroke-width="1.5625" stroke-linecap="round" stroke="white"/>
+<path id="Vector_4" d="M15 23.125L7.1875 15C3.64583 9.58333 4.27083 6.875 9.0625 6.875C11.7708 6.875 13.75 8.22917 15 10.9375C16.4583 8.22917 18.5417 6.875 21.25 6.875C26.0417 6.875 26.6667 9.58333 23.125 15L15 23.125Z" stroke-width="1.625" stroke-linecap="round" stroke-linejoin="round" stroke="#DF5991"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_723" x1="2.8125" y1="2.5" x2="26.873" y2="26.873" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.34" stop-color="#FFE5EA"/>
+<stop offset="1" stop-color="#FFE5EA"/>
+</linearGradient>
+</defs>
+</svg>
