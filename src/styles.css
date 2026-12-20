@@ -23,6 +23,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-ink: var(--secondary-ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -60,6 +61,8 @@
   --primary: oklch(0.53 0.23 288);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.67 0.21 40);
+  /* Brand orange darkened for text: 5:1 on white. Use --secondary for fills, icons and the logo. */
+  --secondary-ink: oklch(0.553 0.195 38.4);
   --secondary-foreground: oklch(0.99 0 0);
   --muted: oklch(0.95 0.025 300);
   --muted-foreground: oklch(0.48 0.05 300);
@@ -118,6 +121,7 @@
   --primary: oklch(0.74 0.15 290);
   --primary-foreground: oklch(0.12 0.03 295);
   --secondary: oklch(0.76 0.15 45);
+  --secondary-ink: oklch(0.76 0.15 45);
   --secondary-foreground: oklch(0.12 0.03 295);
   --muted: oklch(0.26 0.04 295);
   --muted-foreground: oklch(0.76 0.025 300);

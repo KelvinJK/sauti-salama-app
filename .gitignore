@@ -39,3 +39,6 @@ dist-ssr
 .env.local
 supabase/.temp/
 supabase/.branches/
+
+# Visual QA screenshots (large; regenerate with visual-qa.mjs)
+docs/qa/**/*.png

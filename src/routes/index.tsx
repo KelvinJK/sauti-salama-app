@@ -56,7 +56,7 @@ function Home() {
         </div>
         <div className="container-page grid items-center gap-10 pb-16 pt-2 md:grid-cols-2 md:gap-12 md:pb-24 md:pt-4">
           <div>
-            <p className="mb-4 inline-block rounded-full bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-secondary shadow-emboss">{t("positioning")}</p>
+            <p className="mb-4 inline-block rounded-full bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-secondary-ink shadow-emboss">{t("positioning")}</p>
             <h1 className="text-5xl font-extrabold leading-[1.05] text-plum dark:text-foreground md:text-6xl">
               {t("hero_l1")}<br /><span className="text-gradient-brand">{t("hero_l2")}</span><br />{t("hero_l3")}
             </h1>

@@ -52,7 +52,7 @@ function Learn() {
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-secondary">
+                    <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-secondary-ink">
                       <span>{c.topic}</span>
                       <span className="inline-flex items-center gap-1 text-muted-foreground">
                         <Clock className="h-3.5 w-3.5" /> {c.estimatedMinutes} min
@@ -80,7 +80,7 @@ function Learn() {
             <Link key={a.slug} to="/learn/$slug" params={{ slug: a.slug }} className="card-soft overflow-hidden transition-colors hover:border-primary">
               <div className={`h-3 ${tone[a.topic]}`} />
               <div className="p-6">
-                <p className="text-xs font-bold uppercase tracking-wider text-secondary">{a.topic}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-secondary-ink">{a.topic}</p>
                 <h3 className="mt-2 text-lg font-bold">{a.title[lang]}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{a.summary[lang]}</p>
                 <p className="mt-4 text-xs font-semibold text-muted-foreground">⚠ {t("review_pending")}</p>
