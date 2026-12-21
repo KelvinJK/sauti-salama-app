@@ -65,6 +65,48 @@ export type Database = {
         }
         Relationships: []
       }
+      child_nutrition_profiles: {
+        Row: {
+          age_months: number
+          allergies: string[]
+          breastfeeding_status: string
+          budget_tier: string
+          child_record_id: string | null
+          has_fridge: boolean
+          id: string
+          pantry_items: string[]
+          region: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          age_months: number
+          allergies?: string[]
+          breastfeeding_status: string
+          budget_tier: string
+          child_record_id?: string | null
+          has_fridge?: boolean
+          id?: string
+          pantry_items?: string[]
+          region: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          age_months?: number
+          allergies?: string[]
+          breastfeeding_status?: string
+          budget_tier?: string
+          child_record_id?: string | null
+          has_fridge?: boolean
+          id?: string
+          pantry_items?: string[]
+          region?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       health_records: {
         Row: {
           created_at: string
@@ -142,6 +184,48 @@ export type Database = {
         Update: {
           role?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_timetables: {
+        Row: {
+          age_band: string
+          created_at: string
+          diversity_score: number
+          id: string
+          language: string
+          plan_json: Json
+          prep_ahead_json: Json
+          profile_id: string
+          shopping_list_json: Json
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          age_band: string
+          created_at?: string
+          diversity_score?: number
+          id?: string
+          language: string
+          plan_json: Json
+          prep_ahead_json?: Json
+          profile_id: string
+          shopping_list_json?: Json
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          age_band?: string
+          created_at?: string
+          diversity_score?: number
+          id?: string
+          language?: string
+          plan_json?: Json
+          prep_ahead_json?: Json
+          profile_id?: string
+          shopping_list_json?: Json
+          user_id?: string
+          week_start?: string
         }
         Relationships: []
       }

@@ -297,3 +297,9 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Printing the child meal planner: only the plan, no app chrome. */
+@media print {
+  body header, body aside, body nav, [data-print-hide] { display: none !important; }
+  #app-main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+}

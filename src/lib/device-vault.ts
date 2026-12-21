@@ -90,6 +90,16 @@ export function mutateDeviceRecords(owner: string, key: CryptoKey, transform: (r
   writes = task;
   return task;
 }
+// Child meal planner: its own encrypted entry, so the health record format stays unchanged.
+export async function readDeviceNutrition<T>(owner: string, key: CryptoKey): Promise<T | null> {
+  const cipher = await storage<Cipher>(`${owner}:nutrition`);
+  return cipher ? decrypt<T>(key, cipher) : null;
+}
+export function writeDeviceNutrition<T>(owner: string, key: CryptoKey, value: T) {
+  const task = writes.catch(() => undefined).then(async () => { await storage(`${owner}:nutrition`, { value: await encrypt(key, value) }); });
+  writes = task;
+  return task;
+}
 export function makeDeviceRecord(input: unknown): DeviceRecord {
   return { ...recordSchema.parse(input), id: crypto.randomUUID(), created_at: new Date().toISOString() };
 }
