@@ -1,0 +1,230 @@
+{
+  "baseUrl": "http://localhost:4312",
+  "routes": [
+    "/app/assistant"
+  ],
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 800
+    },
+    {
+      "name": "360",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 800
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 800
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "critical": [],
+  "results": [
+    {
+      "route": "/app/assistant",
+      "viewport": "320",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__320.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "360",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__360.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "390",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__390.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "430",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__430.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "768",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Privacy & safety"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Sauti Salama website"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__768.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "1024",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Privacy & safety"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Sauti Salama website"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__1024.png"
+    },
+    {
+      "route": "/app/assistant",
+      "viewport": "1440",
+      "finalUrl": "http://localhost:4312/app/assistant",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Privacy & safety"
+        },
+        {
+          "w": 175,
+          "h": 16,
+          "name": "Sauti Salama website"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [],
+      "zoomOverflowX": null,
+      "screenshot": "after__app-assistant__1440.png"
+    }
+  ]
+}

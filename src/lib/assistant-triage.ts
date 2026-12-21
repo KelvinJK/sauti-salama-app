@@ -1,6 +1,6 @@
 import type { Lang } from "./i18n";
 
-export type UrgentKind = "self_harm" | "violence" | "maternal" | "newborn" | "general";
+export type UrgentKind = "self_harm" | "violence" | "maternal" | "newborn" | "child" | "general";
 
 // Common Kiswahili words that rarely appear in English health questions.
 const SWAHILI_MARKERS = [
@@ -124,6 +124,13 @@ const URGENT_PATTERNS: Array<{ kind: UrgentKind; patterns: string[] }> = [
       "nijidhuru",
       "sitaki kuishi",
       "kumdhuru mtoto",
+      "dont want to live",
+      "don't want to live",
+      "take my own life",
+      "overdose",
+      "kujitoa uhai",
+      "kujitoa roho",
+      "nimechoka kuishi",
       "kumuumiza mtoto",
     ],
   },
@@ -188,12 +195,51 @@ const URGENT_PATTERNS: Array<{ kind: UrgentKind; patterns: string[] }> = [
       "mtoto hanyonyi",
       "hawezi kunyonya",
       "mtoto ana degedege",
+      "mtoto mchanga ana degedege",
+      "newborn has fits",
+      "newborn convuls",
+      "newborn is not breathing",
+      "newborn not breathing",
       "mtoto anapumua haraka",
       "mtoto njano",
       "mtoto baridi",
       "kitovu usaha",
       "usaha kitovu",
       "mtoto hasogei",
+    ],
+  },
+  {
+    // Child under 5: WHO IMCI general danger signs.
+    kind: "child",
+    patterns: [
+      "child cannot drink",
+      "child can't drink",
+      "cannot drink or breastfeed",
+      "can't drink or breastfeed",
+      "vomits everything",
+      "vomiting everything",
+      "child has fits",
+      "child is having fits",
+      "child convuls",
+      "toddler convuls",
+      "child is very sleepy",
+      "hard to wake",
+      "difficult to wake",
+      "chest indrawing",
+      "sunken eyes",
+      "blood in stool",
+      "diarrhoea with blood",
+      "diarrhea with blood",
+      "stiff neck",
+      "hawezi kunywa",
+      "anatapika kila kitu",
+      "mtoto ana usingizi mwingi",
+      "vigumu kumwamsha",
+      "macho yamezama",
+      "anaharisha damu",
+      "kuharisha damu",
+      "shingo ngumu",
+      "kifua kinabonyea",
     ],
   },
   {
@@ -271,6 +317,10 @@ export const urgentResponses: Record<UrgentKind, Copy> = {
   newborn: {
     en: "These can be danger signs in a newborn. Take the baby to the nearest health facility now, or call 112. Do not wait.",
     sw: "Hizi zinaweza kuwa dalili za hatari kwa mtoto mchanga. Mpeleke mtoto kituo cha afya kilicho karibu sasa, au piga 112. Usisubiri.",
+  },
+  child: {
+    en: "These can be danger signs in a young child. Take the child to the nearest health facility now, or call 112. Keep breastfeeding or giving fluids on the way if the child can drink.",
+    sw: "Hizi zinaweza kuwa dalili za hatari kwa mtoto mdogo. Mpeleke mtoto kituo cha afya kilicho karibu sasa, au piga 112. Endelea kunyonyesha au kumpa vinywaji njiani ikiwa anaweza kunywa.",
   },
   maternal: {
     en: "This sounds urgent. Go to the nearest health facility now or call 112. Do not wait.",
