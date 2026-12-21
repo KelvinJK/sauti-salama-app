@@ -18,6 +18,10 @@ CREATE TABLE public.knowledge_documents (
   CONSTRAINT approved_has_reviewer CHECK (review_status <> 'approved' OR (reviewer_name IS NOT NULL AND reviewer_license IS NOT NULL AND reviewed_at IS NOT NULL))
 );
 
+-- Generated columns need immutable functions; array_to_string is only stable, so wrap it.
+CREATE FUNCTION private.keywords_text(words text[]) RETURNS text
+LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$ SELECT pg_catalog.array_to_string(words, ' ') $$;
+
 CREATE TABLE public.knowledge_chunks (
   id text PRIMARY KEY,
   doc_id text NOT NULL REFERENCES public.knowledge_documents(id) ON DELETE CASCADE,
@@ -33,8 +37,8 @@ CREATE TABLE public.knowledge_chunks (
   updated_at timestamptz NOT NULL DEFAULT now(),
   -- 'simple' config: no English stemming, so Kiswahili words index as written.
   fts tsvector GENERATED ALWAYS AS (
-    setweight(to_tsvector('simple', coalesce(title_en,'') || ' ' || coalesce(title_sw,'') || ' ' || array_to_string(keywords, ' ')), 'A') ||
-    setweight(to_tsvector('simple', coalesce(body_en,'') || ' ' || coalesce(body_sw,'')), 'B')
+    setweight(to_tsvector('simple'::regconfig, coalesce(title_en,'') || ' ' || coalesce(title_sw,'') || ' ' || private.keywords_text(keywords)), 'A') ||
+    setweight(to_tsvector('simple'::regconfig, coalesce(body_en,'') || ' ' || coalesce(body_sw,'')), 'B')
   ) STORED,
   UNIQUE (doc_id, section_id)
 );
@@ -68,9 +72,9 @@ CREATE FUNCTION public.search_knowledge(query text, statuses text[] DEFAULT ARRA
 RETURNS TABLE (id text, doc_id text, section_id text, topic text, title_en text, title_sw text, body_en text, body_sw text, source_citation text, review_status text, rank real)
 LANGUAGE sql STABLE SECURITY INVOKER SET search_path = '' AS $$
   SELECT c.id, c.doc_id, c.section_id, c.topic, c.title_en, c.title_sw, c.body_en, c.body_sw, c.source_citation, c.review_status,
-         ts_rank(c.fts, websearch_to_tsquery('simple', query)) AS rank
+         ts_rank(c.fts, websearch_to_tsquery('simple'::regconfig, query)) AS rank
   FROM public.knowledge_chunks c
-  WHERE c.review_status = ANY (statuses) AND c.fts @@ websearch_to_tsquery('simple', query)
+  WHERE c.review_status = ANY (statuses) AND c.fts @@ websearch_to_tsquery('simple'::regconfig, query)
   ORDER BY rank DESC
   LIMIT least(greatest(match_count, 1), 20);
 $$;
