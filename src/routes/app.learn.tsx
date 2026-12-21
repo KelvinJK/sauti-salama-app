@@ -6,7 +6,7 @@ import { articles } from '@/lib/content';
 import { useI18n } from '@/lib/i18n';
 import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
-import { fetchPublicCourses, resolveMediaUrl } from '@/lib/sauti-api';
+import { fetchPublicCourses, isSautiApiConfigured, resolveMediaUrl } from '@/lib/sauti-api';
 import { appSeo as seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/app/learn')({
@@ -20,6 +20,7 @@ function Learn() {
   const coursesQuery = useQuery({
     queryKey: ['public-courses'],
     queryFn: () => fetchPublicCourses(),
+    enabled: isSautiApiConfigured(),
     retry: false,
   });
   const courses = coursesQuery.data ?? [];

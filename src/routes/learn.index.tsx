@@ -4,7 +4,7 @@ import { BookOpen, Clock } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
 import { articles } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
-import { fetchPublicCourses, resolveMediaUrl } from "@/lib/sauti-api";
+import { fetchPublicCourses, isSautiApiConfigured, resolveMediaUrl } from "@/lib/sauti-api";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/learn/")({ staticData: { sitemap: true },
@@ -19,6 +19,7 @@ function Learn() {
   const coursesQuery = useQuery({
     queryKey: ["public-courses"],
     queryFn: () => fetchPublicCourses(),
+    enabled: isSautiApiConfigured(),
     retry: false,
   });
   const courses = coursesQuery.data ?? [];

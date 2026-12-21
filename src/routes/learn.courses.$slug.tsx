@@ -4,7 +4,7 @@ import { ArrowLeft, BookOpen, Clock, PlayCircle } from 'lucide-react';
 import { SiteLayout } from '@/components/site/SiteLayout';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
-import { fetchPublicCourse, resolveMediaUrl } from '@/lib/sauti-api';
+import { fetchPublicCourse, resolveMediaUrl, isSautiApiConfigured } from '@/lib/sauti-api';
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/learn/courses/$slug')({
@@ -20,6 +20,7 @@ function CourseCoverPage() {
   const courseQuery = useQuery({
     queryKey: ['public-course', slug],
     queryFn: () => fetchPublicCourse(slug),
+    enabled: isSautiApiConfigured(),
   });
 
   if (courseQuery.isLoading) {
