@@ -46,6 +46,7 @@ import { Route as AppPregnancyRouteImport } from './routes/app.pregnancy'
 import { Route as AppProfileRouteImport } from './routes/app.profile'
 import { Route as AppReferralsRouteImport } from './routes/app.referrals'
 import { Route as AppSearchRouteImport } from './routes/app.search'
+import { Route as AppUrgentRouteImport } from './routes/app.urgent'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnSlugRouteImport } from './routes/learn.$slug'
 import { Route as AppJournalIndexRouteImport } from './routes/app.journal.index'
@@ -238,6 +239,11 @@ const AppSearchRoute = AppSearchRouteImport.update({
   path: '/search',
   getParentRoute: () => AppRoute,
 } as any)
+const AppUrgentRoute = AppUrgentRouteImport.update({
+  id: '/urgent',
+  path: '/urgent',
+  getParentRoute: () => AppRoute,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/learn/',
   path: '/learn/',
@@ -307,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/app/profile': typeof AppProfileRoute
   '/app/referrals': typeof AppReferralsRoute
   '/app/search': typeof AppSearchRoute
+  '/app/urgent': typeof AppUrgentRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/app/': typeof AppIndexRoute
   '/learn/': typeof LearnIndexRoute
@@ -351,6 +358,7 @@ export interface FileRoutesByTo {
   '/app/profile': typeof AppProfileRoute
   '/app/referrals': typeof AppReferralsRoute
   '/app/search': typeof AppSearchRoute
+  '/app/urgent': typeof AppUrgentRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/app': typeof AppIndexRoute
   '/learn': typeof LearnIndexRoute
@@ -397,6 +405,7 @@ export interface FileRoutesById {
   '/app/profile': typeof AppProfileRoute
   '/app/referrals': typeof AppReferralsRoute
   '/app/search': typeof AppSearchRoute
+  '/app/urgent': typeof AppUrgentRoute
   '/learn/$slug': typeof LearnSlugRoute
   '/app/': typeof AppIndexRoute
   '/learn/': typeof LearnIndexRoute
@@ -444,6 +453,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/referrals'
     | '/app/search'
+    | '/app/urgent'
     | '/learn/$slug'
     | '/app/'
     | '/learn/'
@@ -488,6 +498,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/referrals'
     | '/app/search'
+    | '/app/urgent'
     | '/learn/$slug'
     | '/app'
     | '/learn'
@@ -533,6 +544,7 @@ export interface FileRouteTypes {
     | '/app/profile'
     | '/app/referrals'
     | '/app/search'
+    | '/app/urgent'
     | '/learn/$slug'
     | '/app/'
     | '/learn/'
@@ -825,6 +837,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSearchRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/urgent': {
+      id: '/app/urgent'
+      path: '/urgent'
+      fullPath: '/app/urgent'
+      preLoaderRoute: typeof AppUrgentRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/learn/': {
       id: '/learn/'
       path: '/learn'
@@ -891,6 +910,7 @@ interface AppRouteChildren {
   AppProfileRoute: typeof AppProfileRoute
   AppReferralsRoute: typeof AppReferralsRoute
   AppSearchRoute: typeof AppSearchRoute
+  AppUrgentRoute: typeof AppUrgentRoute
   AppIndexRoute: typeof AppIndexRoute
   AppJournalNewRoute: typeof AppJournalNewRoute
   AppJournalIndexRoute: typeof AppJournalIndexRoute
@@ -917,6 +937,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProfileRoute: AppProfileRoute,
   AppReferralsRoute: AppReferralsRoute,
   AppSearchRoute: AppSearchRoute,
+  AppUrgentRoute: AppUrgentRoute,
   AppIndexRoute: AppIndexRoute,
   AppJournalNewRoute: AppJournalNewRoute,
   AppJournalIndexRoute: AppJournalIndexRoute,

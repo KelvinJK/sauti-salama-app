@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
-import { articles, type Article } from "@/lib/content";
+import { articles, isPublishable, type Article } from "@/lib/content";
+import { ReviewNotice } from "@/components/ReviewNotice";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import cycle from "@/assets/sauti-icons/feature-cycle.svg";
@@ -136,7 +137,8 @@ export function ArticleLibrary() {
                       {a.title[lang]}
                     </span>
                     <span className="mt-1 block text-[13px] text-muted-foreground">
-                      {text(`${minutes(a)} min`, `Dakika ${minutes(a)}`)} · {t("review_pending")}
+                      {text(`${minutes(a)} min`, `Dakika ${minutes(a)}`)} ·{" "}
+                      {isPublishable(a.review) ? text("Clinically reviewed", "Imekaguliwa kitabibu") : t("review_pending")}
                     </span>
                   </span>
                   <ChevronDown
@@ -148,6 +150,7 @@ export function ArticleLibrary() {
                   />
                 </button>
                 <div id={bodyId} hidden={!isOpen} className="px-4 pb-5 md:px-5">
+                  <ReviewNotice review={a.review} variant="banner" className="mb-3" />
                   <p className="text-[15px] font-semibold text-foreground">{a.summary[lang]}</p>
                   <div className="mt-3 space-y-3 text-base leading-relaxed">
                     {a.body[lang].map((p) => (

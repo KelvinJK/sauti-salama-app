@@ -30,7 +30,7 @@ const tabSections: Record<(typeof tabs)[number]['to'], string[]> = {
   '/app/home': ['/app/home'],
   '/app/learn': ['/app/learn'],
   '/app/cycle': ['/app/cycle', '/app/journal', '/app/check-ins'],
-  '/app/care': ['/app/care', '/app/pregnancy', '/app/antenatal', '/app/postnatal', '/app/children', '/app/growth', '/app/nutrition', '/app/find-care', '/app/referrals', '/app/assistant'],
+  '/app/care': ['/app/care', '/app/urgent', '/app/pregnancy', '/app/antenatal', '/app/postnatal', '/app/children', '/app/growth', '/app/nutrition', '/app/find-care', '/app/referrals', '/app/assistant'],
   '/app/menu': ['/app/menu', '/app/profile', '/app/admin-contact', '/app/admin-courses', '/app/admin-facilities'],
 };
 export function activeTab(pathname: string) {

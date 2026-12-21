@@ -21,7 +21,7 @@ import iReferral from '@/assets/sauti-icons/item-referral.svg';
 import iAssistant from '@/assets/sauti-icons/item-assistant.svg';
 import chevron from '@/assets/sauti-icons/chevron.svg';
 
-type AppPath = '/app/profile' | '/app/journal' | '/app/children' | '/app/referrals' | '/app/assistant' | '/app/pregnancy' | '/app/antenatal' | '/app/nutrition' | '/app/admin-facilities';
+type AppPath = '/app/profile' | '/app/journal' | '/app/children' | '/app/growth' | '/app/referrals' | '/app/assistant' | '/app/pregnancy' | '/app/antenatal' | '/app/nutrition' | '/app/admin-facilities';
 type Item = { to: AppPath | '/privacy'; en: [string, string]; sub: [string, string]; icon: string; tile: string };
 // Sections follow Figma "P30 · Menu". Only screens that exist today are listed.
 const sections: { icon: string; title: [string, string]; items: Item[] }[] = [
@@ -29,6 +29,7 @@ const sections: { icon: string; title: [string, string]; items: Item[] }[] = [
     { to: '/app/profile', en: ['Language & profile', 'Lugha na wasifu'], sub: ['Your name, language and account', 'Jina lako, lugha na akaunti'], icon: iLanguage, tile: 'bg-lavender' },
     { to: '/app/journal', en: ['Private journal', 'Shajara binafsi'], sub: ['Notes, questions and check-ins', 'Maandishi, maswali na hali ya moyo'], icon: iJournal, tile: 'bg-lavender' },
     { to: '/app/children', en: ['Child profiles', 'Wasifu wa watoto'], sub: ['Growth, visits and nutrition', 'Ukuaji, kliniki na lishe'], icon: iChild, tile: 'bg-cream' },
+    { to: '/app/growth', en: ['Growth measurements', 'Vipimo vya ukuaji'], sub: ['Record weight and height over time', 'Rekodi uzito na urefu kwa muda'], icon: iChild, tile: 'bg-mint' },
   ] },
   { icon: sectionPrivacy, title: ['Privacy & data', 'Faragha na data'], items: [
     { to: '/app/profile', en: ['Export or delete my data', 'Pakua au futa data yangu'], sub: ['Download your records or close your account', 'Pakua kumbukumbu zako au funga akaunti'], icon: iExport, tile: 'bg-lavender' },

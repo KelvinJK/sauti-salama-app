@@ -27,6 +27,9 @@ export type Database = {
           region: string
           services: string[]
           verified: boolean
+          verified_at: string | null
+          verified_by: string | null
+          verification_source: string | null
         }
         Insert: {
           address?: string
@@ -40,6 +43,9 @@ export type Database = {
           region: string
           services?: string[]
           verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
+          verification_source?: string | null
         }
         Update: {
           address?: string
@@ -53,6 +59,9 @@ export type Database = {
           region?: string
           services?: string[]
           verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
+          verification_source?: string | null
         }
         Relationships: []
       }
