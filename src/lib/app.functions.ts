@@ -1,4 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
+import type { Json } from '@/integrations/supabase/types';
+import { ACCOUNT_EXPORT_TABLES, PROFILE_TABLE } from './account-export';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { isAdult, profileSchema, recordSchema, recordKinds } from './app-model';
 import { z } from 'zod';
@@ -37,18 +39,21 @@ export const deleteRecord = createServerFn({ method: 'POST' }).middleware([requi
   return { success: true };
 });
 export const exportAccount = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
-  const { data: profile, error: pError } = await context.supabase.from('profiles').select('*').eq('id', context.userId).single();
-  const records = [];
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await context.supabase.from('health_records').select('*').eq('user_id', context.userId).order('id').range(offset, offset + 999);
-    if (error) throw new Error('Your export could not be prepared.');
-    records.push(...data);
-    if (data.length < 1000) break;
+  // Row-level security limits every read to the signed-in person's own rows.
+  const { data: profile, error: pError } = await context.supabase.from(PROFILE_TABLE).select('*').eq('id', context.userId).single();
+  if (pError) throw new Error('Your export could not be prepared.');
+  const out: Record<string, Json[]> = {};
+  for (const { table, key, order } of ACCOUNT_EXPORT_TABLES) {
+    const rows: Json[] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await context.supabase.from(table).select('*').eq('user_id', context.userId).order(order).range(offset, offset + 999);
+      if (error) throw new Error('Your export could not be prepared.');
+      rows.push(...(data as unknown as Json[]));
+      if (data.length < 1000) break;
+    }
+    out[key] = rows;
   }
-  const { data: nutrition_profiles, error: nError } = await context.supabase.from('child_nutrition_profiles').select('*').eq('user_id', context.userId);
-  const { data: weekly_timetables, error: tError } = await context.supabase.from('weekly_timetables').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(1000);
-  if (pError || nError || tError) throw new Error('Your export could not be prepared.');
-  return { profile, records, nutrition_profiles, weekly_timetables, exported_at: new Date().toISOString() };
+  return { profile: profile as unknown as Json, ...out, exported_at: new Date().toISOString() } as { [key: string]: Json };
 });
 export const deleteAccount = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((input) => z.object({ confirmation: z.literal('DELETE') }).parse(input)).handler(async ({ context }) => {
   // A verified user can delete only their own identity. Never accept a target user ID.
