@@ -21,6 +21,12 @@ export const facilitySchema = z.object({
   phone: z.string().trim().max(40).default(''),
   services: z.array(z.enum(facilityServices)).min(1).max(facilityServices.length),
   verified: z.boolean(),
+  /** When the details were last checked (ISO date or timestamp). */
+  verified_at: z.string().trim().max(40).nullable().default(null),
+  /** Who checked them, e.g. a team member's name and role. */
+  verified_by: z.string().trim().max(160).nullable().default(null),
+  /** Where they were checked, e.g. a phone call to the facility or a Ministry of Health register. */
+  verification_source: z.string().trim().max(240).nullable().default(null),
 });
 
 export type Facility = z.infer<typeof facilitySchema> & { id: string; created_at: string };

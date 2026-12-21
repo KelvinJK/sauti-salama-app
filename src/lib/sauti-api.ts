@@ -71,15 +71,31 @@ export type PublicLessonDetail = {
 
 const TOKEN_STORAGE_KEY = 'sauti_api_admin_token';
 
+// Local development falls back to the API's default port. Production builds never do:
+// without VITE_SAUTI_API_URL there is no courses API, and callers show their local content instead.
+const DEV_API_URL = 'http://localhost:3001';
+
 export function getSautiApiUrl(): string {
-  const configured = import.meta.env['VITE_SAUTI_API_URL'] as string | undefined;
-  return (configured?.trim() || 'http://localhost:3001').replace(/\/+$/, '');
+  const configured = (import.meta.env['VITE_SAUTI_API_URL'] as string | undefined)?.trim();
+  if (configured) return configured.replace(/\/+$/, '');
+  return import.meta.env.DEV ? DEV_API_URL : '';
+}
+
+export function isSautiApiConfigured(): boolean {
+  return getSautiApiUrl() !== '';
+}
+
+export class SautiApiUnavailableError extends Error {
+  constructor() {
+    super('The Sauti content service is not available.');
+    this.name = 'SautiApiUnavailableError';
+  }
 }
 
 export function resolveMediaUrl(url: string): string {
   if (!url) return '';
   if (url.startsWith('/content/media/')) {
-    return `${getSautiApiUrl()}${url}`;
+    return isSautiApiConfigured() ? `${getSautiApiUrl()}${url}` : '';
   }
   return url;
 }
@@ -99,6 +115,7 @@ async function apiRequest<T>(
   path: string,
   options: RequestInit & { token?: string } = {},
 ): Promise<T> {
+  if (!isSautiApiConfigured()) throw new SautiApiUnavailableError();
   const { token, headers, ...rest } = options;
   const reqHeaders = new Headers(headers);
   if (token) reqHeaders.set('Authorization', `Bearer ${token}`);
@@ -127,6 +144,7 @@ async function apiRequest<T>(
 }
 
 export async function fetchPublicCourses(topic?: string): Promise<CourseSummary[]> {
+  if (!isSautiApiConfigured()) return [];
   const qs = topic ? `?topic=${encodeURIComponent(topic)}` : '';
   return apiRequest<CourseSummary[]>(`/courses${qs}`);
 }

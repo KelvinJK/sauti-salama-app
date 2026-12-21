@@ -1,0 +1,3474 @@
+{
+  "baseUrl": "https://sautisalama.health",
+  "routes": [
+    "/",
+    "/about",
+    "/features",
+    "/how-it-works",
+    "/learn",
+    "/find-care",
+    "/faq",
+    "/partners",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/data-protection",
+    "/accessibility"
+  ],
+  "viewports": [
+    {
+      "name": "320",
+      "width": 320,
+      "height": 800
+    },
+    {
+      "name": "360",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "name": "390",
+      "width": 390,
+      "height": 800
+    },
+    {
+      "name": "430",
+      "width": 430,
+      "height": 800
+    },
+    {
+      "name": "768",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "1024",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "name": "1440",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "critical": [
+    "/ @ 320: axe serious color-contrast (2)",
+    "/about @ 320: axe serious color-contrast (1)",
+    "/features @ 320: axe serious color-contrast (1)",
+    "/how-it-works @ 320: axe serious color-contrast (1)",
+    "/learn @ 320: axe serious color-contrast (8)",
+    "/find-care @ 320: axe serious color-contrast (1)",
+    "/faq @ 320: axe serious color-contrast (1)",
+    "/partners @ 320: axe serious color-contrast (1)",
+    "/contact @ 320: axe serious color-contrast (1)",
+    "/privacy @ 320: axe serious color-contrast (1)",
+    "/terms @ 320: axe serious color-contrast (1)",
+    "/data-protection @ 320: axe serious color-contrast (1)",
+    "/accessibility @ 320: axe serious color-contrast (1)",
+    "/ @ 360: axe serious color-contrast (2)",
+    "/about @ 360: axe serious color-contrast (1)",
+    "/features @ 360: axe serious color-contrast (1)",
+    "/how-it-works @ 360: axe serious color-contrast (1)",
+    "/learn @ 360: axe serious color-contrast (8)",
+    "/find-care @ 360: axe serious color-contrast (1)",
+    "/faq @ 360: axe serious color-contrast (1)",
+    "/partners @ 360: axe serious color-contrast (1)",
+    "/contact @ 360: axe serious color-contrast (1)",
+    "/privacy @ 360: axe serious color-contrast (1)",
+    "/terms @ 360: axe serious color-contrast (1)",
+    "/data-protection @ 360: axe serious color-contrast (1)",
+    "/accessibility @ 360: axe serious color-contrast (1)",
+    "/ @ 390: axe serious color-contrast (2)",
+    "/about @ 390: axe serious color-contrast (1)",
+    "/features @ 390: axe serious color-contrast (1)",
+    "/how-it-works @ 390: axe serious color-contrast (1)",
+    "/learn @ 390: axe serious color-contrast (8)",
+    "/find-care @ 390: axe serious color-contrast (1)",
+    "/faq @ 390: axe serious color-contrast (1)",
+    "/partners @ 390: axe serious color-contrast (1)",
+    "/contact @ 390: axe serious color-contrast (1)",
+    "/privacy @ 390: axe serious color-contrast (1)",
+    "/terms @ 390: axe serious color-contrast (1)",
+    "/data-protection @ 390: axe serious color-contrast (1)",
+    "/accessibility @ 390: axe serious color-contrast (1)",
+    "/ @ 430: axe serious color-contrast (2)",
+    "/about @ 430: axe serious color-contrast (1)",
+    "/features @ 430: axe serious color-contrast (1)",
+    "/how-it-works @ 430: axe serious color-contrast (1)",
+    "/learn @ 430: axe serious color-contrast (8)",
+    "/find-care @ 430: axe serious color-contrast (1)",
+    "/faq @ 430: axe serious color-contrast (1)",
+    "/partners @ 430: axe serious color-contrast (1)",
+    "/contact @ 430: axe serious color-contrast (1)",
+    "/privacy @ 430: axe serious color-contrast (1)",
+    "/terms @ 430: axe serious color-contrast (1)",
+    "/data-protection @ 430: axe serious color-contrast (1)",
+    "/accessibility @ 430: axe serious color-contrast (1)",
+    "/ @ 768: axe serious color-contrast (2)",
+    "/about @ 768: axe serious color-contrast (1)",
+    "/features @ 768: axe serious color-contrast (1)",
+    "/how-it-works @ 768: axe serious color-contrast (1)",
+    "/learn @ 768: axe serious color-contrast (8)",
+    "/find-care @ 768: axe serious color-contrast (1)",
+    "/faq @ 768: axe serious color-contrast (1)",
+    "/partners @ 768: axe serious color-contrast (1)",
+    "/contact @ 768: axe serious color-contrast (1)",
+    "/privacy @ 768: axe serious color-contrast (1)",
+    "/terms @ 768: axe serious color-contrast (1)",
+    "/data-protection @ 768: axe serious color-contrast (1)",
+    "/accessibility @ 768: axe serious color-contrast (1)",
+    "/ @ 1024: axe serious color-contrast (2)",
+    "/about @ 1024: axe serious color-contrast (1)",
+    "/features @ 1024: axe serious color-contrast (1)",
+    "/how-it-works @ 1024: axe serious color-contrast (1)",
+    "/learn @ 1024: axe serious color-contrast (8)",
+    "/find-care @ 1024: axe serious color-contrast (1)",
+    "/faq @ 1024: axe serious color-contrast (1)",
+    "/partners @ 1024: axe serious color-contrast (1)",
+    "/contact @ 1024: axe serious color-contrast (1)",
+    "/privacy @ 1024: axe serious color-contrast (1)",
+    "/terms @ 1024: axe serious color-contrast (1)",
+    "/data-protection @ 1024: axe serious color-contrast (1)",
+    "/accessibility @ 1024: axe serious color-contrast (1)",
+    "/ @ 1440: axe serious color-contrast (2)",
+    "/about @ 1440: axe serious color-contrast (1)",
+    "/features @ 1440: axe serious color-contrast (1)",
+    "/how-it-works @ 1440: axe serious color-contrast (1)",
+    "/learn @ 1440: axe serious color-contrast (8)",
+    "/find-care @ 1440: axe serious color-contrast (1)",
+    "/faq @ 1440: axe serious color-contrast (1)",
+    "/partners @ 1440: axe serious color-contrast (1)",
+    "/contact @ 1440: axe serious color-contrast (1)",
+    "/privacy @ 1440: axe serious color-contrast (1)",
+    "/terms @ 1440: axe serious color-contrast (1)",
+    "/data-protection @ 1440: axe serious color-contrast (1)",
+    "/accessibility @ 1440: axe serious color-contrast (1)"
+  ],
+  "results": [
+    {
+      "route": "/",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__320.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__320.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__320.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__320.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__320.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__320.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__320.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__320.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__320.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__320.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__320.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__320.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "320",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 320,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__320.png"
+    },
+    {
+      "route": "/",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__360.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__360.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__360.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__360.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__360.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__360.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__360.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__360.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__360.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__360.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__360.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__360.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "360",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 360,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__360.png"
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__390.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__390.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__390.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__390.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__390.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__390.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__390.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__390.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__390.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__390.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__390.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__390.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "390",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 390,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__390.png"
+    },
+    {
+      "route": "/",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__430.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__430.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__430.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__430.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__430.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__430.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__430.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__430.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__430.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__430.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__430.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__430.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "430",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 430,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__430.png"
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__768.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__768.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__768.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__768.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__768.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__768.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__768.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__768.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__768.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__768.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__768.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__768.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "768",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 768,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__768.png"
+    },
+    {
+      "route": "/",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__1024.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__1024.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__1024.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__1024.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__1024.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__1024.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__1024.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__1024.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__1024.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__1024.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__1024.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__1024.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "1024",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1024,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__1024.png"
+    },
+    {
+      "route": "/",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__home__1440.png"
+    },
+    {
+      "route": "/about",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/about",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__about__1440.png"
+    },
+    {
+      "route": "/features",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/features",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__features__1440.png"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/how-it-works",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__how-it-works__1440.png"
+    },
+    {
+      "route": "/learn",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/learn",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__learn__1440.png"
+    },
+    {
+      "route": "/find-care",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/find-care",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__find-care__1440.png"
+    },
+    {
+      "route": "/faq",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/faq",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__faq__1440.png"
+    },
+    {
+      "route": "/partners",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/partners",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__partners__1440.png"
+    },
+    {
+      "route": "/contact",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/contact",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        },
+        {
+          "w": 230,
+          "h": 20,
+          "name": "View office on Google Maps"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__contact__1440.png"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/privacy",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__privacy__1440.png"
+    },
+    {
+      "route": "/terms",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/terms",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__terms__1440.png"
+    },
+    {
+      "route": "/data-protection",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/data-protection",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__data-protection__1440.png"
+    },
+    {
+      "route": "/accessibility",
+      "viewport": "1440",
+      "finalUrl": "https://sautisalama.health/accessibility",
+      "status": 200,
+      "errors": [],
+      "layoutWidth": 1440,
+      "overflowX": 0,
+      "tinyText": [],
+      "smallTargets": [
+        {
+          "w": 1,
+          "h": 1,
+          "name": "Skip to content"
+        },
+        {
+          "w": 59,
+          "h": 20,
+          "name": "Features"
+        },
+        {
+          "w": 84,
+          "h": 20,
+          "name": "How it works"
+        },
+        {
+          "w": 38,
+          "h": 20,
+          "name": "Learn"
+        },
+        {
+          "w": 60,
+          "h": 20,
+          "name": "Find care"
+        },
+        {
+          "w": 26,
+          "h": 20,
+          "name": "FAQ"
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ],
+      "zoomOverflowX": null,
+      "screenshot": "before__accessibility__1440.png"
+    }
+  ]
+}

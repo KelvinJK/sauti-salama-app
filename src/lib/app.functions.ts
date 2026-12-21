@@ -45,8 +45,10 @@ export const exportAccount = createServerFn({ method: 'GET' }).middleware([requi
     records.push(...data);
     if (data.length < 1000) break;
   }
-  if (pError) throw new Error('Your export could not be prepared.');
-  return { profile, records, exported_at: new Date().toISOString() };
+  const { data: nutrition_profiles, error: nError } = await context.supabase.from('child_nutrition_profiles').select('*').eq('user_id', context.userId);
+  const { data: weekly_timetables, error: tError } = await context.supabase.from('weekly_timetables').select('*').eq('user_id', context.userId).order('created_at', { ascending: false }).limit(1000);
+  if (pError || nError || tError) throw new Error('Your export could not be prepared.');
+  return { profile, records, nutrition_profiles, weekly_timetables, exported_at: new Date().toISOString() };
 });
 export const deleteAccount = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator((input) => z.object({ confirmation: z.literal('DELETE') }).parse(input)).handler(async ({ context }) => {
   // A verified user can delete only their own identity. Never accept a target user ID.

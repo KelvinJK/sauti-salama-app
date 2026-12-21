@@ -3,8 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Clock } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/site/SiteLayout";
 import { articles } from "@/lib/content";
+import { ReviewNotice } from "@/components/ReviewNotice";
 import { useI18n } from "@/lib/i18n";
-import { fetchPublicCourses, resolveMediaUrl } from "@/lib/sauti-api";
+import { fetchPublicCourses, isSautiApiConfigured, resolveMediaUrl } from "@/lib/sauti-api";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/learn/")({ staticData: { sitemap: true },
@@ -19,6 +20,7 @@ function Learn() {
   const coursesQuery = useQuery({
     queryKey: ["public-courses"],
     queryFn: () => fetchPublicCourses(),
+    enabled: isSautiApiConfigured(),
     retry: false,
   });
   const courses = coursesQuery.data ?? [];
@@ -83,7 +85,7 @@ function Learn() {
                 <p className="text-xs font-bold uppercase tracking-wider text-secondary-ink">{a.topic}</p>
                 <h3 className="mt-2 text-lg font-bold">{a.title[lang]}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{a.summary[lang]}</p>
-                <p className="mt-4 text-xs font-semibold text-muted-foreground">⚠ {t("review_pending")}</p>
+                <ReviewNotice review={a.review} className="mt-4" />
               </div>
             </Link>
           ))}

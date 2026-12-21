@@ -25,6 +25,11 @@ function AdminFacilities() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState('');
+  // Who checked the details and how. Needed before anything is shown publicly as verified.
+  const [checkedBy, setCheckedBy] = useState('');
+  const [checkSource, setCheckSource] = useState('');
+  const provenanceReady = checkedBy.trim().length > 0 && checkSource.trim().length > 0;
+  const provenance = () => ({ verified_at: new Date().toISOString(), verified_by: checkedBy.trim(), verification_source: checkSource.trim() });
 
   const { data: role, isLoading: roleLoading } = useQuery({
     queryKey: ['is-admin', user?.id],
@@ -50,7 +55,8 @@ function AdminFacilities() {
 
   const save = useMutation({
     mutationFn: async () => {
-      const parsed = facilitySchema.safeParse(form);
+      if (form.verified && !provenanceReady) throw new Error(text('Add who checked the details and how before marking them verified.', 'Ongeza aliyethibitisha taarifa na jinsi alivyothibitisha kabla ya kuweka alama ya kuthibitishwa.'));
+      const parsed = facilitySchema.safeParse(form.verified ? { ...form, ...provenance() } : form);
       if (!parsed.success) throw new Error(text('Fill in the name, district, region and at least one service.', 'Jaza jina, wilaya, mkoa na angalau huduma moja.'));
       const { error } = await supabase.from('facilities').insert(parsed.data);
       if (error) throw new Error(text('The facility was not saved. Please try again.', 'Kituo hakikuhifadhiwa. Tafadhali jaribu tena.'));
@@ -61,7 +67,8 @@ function AdminFacilities() {
 
   const setVerified = useMutation({
     mutationFn: async ({ id, verified }: { id: string; verified: boolean }) => {
-      const { error } = await supabase.from('facilities').update({ verified }).eq('id', id);
+      const update = verified ? { verified, ...provenance() } : { verified, verified_at: null, verified_by: null, verification_source: null };
+      const { error } = await supabase.from('facilities').update(update).eq('id', id);
       if (error) throw new Error(text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.'));
     },
     onSuccess: () => refresh(),
@@ -84,6 +91,13 @@ function AdminFacilities() {
   return (
     <>
       <PageTitle title={text('Manage facilities', 'Dhibiti vituo')} sub={text('Add listings and mark them verified only after their details are confirmed.', 'Ongeza vituo na uvithibitishe tu baada ya taarifa kuthibitishwa.')} />
+
+      <fieldset className="mb-8 grid max-w-xl gap-3 rounded-2xl border p-4">
+        <legend className="px-1 text-sm font-semibold">{text('Verification details', 'Taarifa za uthibitishaji')}</legend>
+        <p className="text-sm text-muted-foreground">{text('Used when you mark a facility verified. The public badge shows them.', 'Zinatumika unapothibitisha kituo. Beji ya umma inazionyesha.')}</p>
+        <label className="grid gap-1 text-sm font-semibold">{text('Checked by (name and role)', 'Imethibitishwa na (jina na wadhifa)')}<Input maxLength={160} value={checkedBy} onChange={(e) => setCheckedBy(e.target.value)} className="font-normal" /></label>
+        <label className="grid gap-1 text-sm font-semibold">{text('How it was checked', 'Jinsi ilivyothibitishwa')}<Input maxLength={240} placeholder={text('e.g. Phone call to the facility', 'mf. Simu kwa kituo')} value={checkSource} onChange={(e) => setCheckSource(e.target.value)} className="font-normal" /></label>
+      </fieldset>
 
       <form className="mb-10 grid max-w-xl gap-3" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <Input required maxLength={160} placeholder={text('Facility name', 'Jina la kituo')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -123,8 +137,9 @@ function AdminFacilities() {
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${f.verified ? 'bg-mint' : 'bg-muted'}`}>{f.verified ? text('Verified', 'Imethibitishwa') : text('Pending verification', 'Inasubiri uthibitishaji')}</span>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">{f.district}, {f.region}</p>
+            {f.verified && <p className="mt-1 text-sm text-muted-foreground">{f.verified_by && f.verification_source ? `${f.verified_by} · ${f.verification_source}${f.verified_at ? ` · ${f.verified_at.slice(0, 10)}` : ''}` : text('No verification details recorded', 'Hakuna taarifa za uthibitishaji')}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" variant="outline" disabled={setVerified.isPending} onClick={() => setVerified.mutate({ id: f.id, verified: !f.verified })}>
+              <Button size="sm" variant="outline" disabled={setVerified.isPending || (!f.verified && !provenanceReady)} onClick={() => setVerified.mutate({ id: f.id, verified: !f.verified })}>
                 {f.verified ? text('Unverify', 'Ondoa uthibitishaji') : text('Mark verified', 'Thibitisha')}
               </Button>
               <Button size="sm" variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate(f.id)}>{text('Delete', 'Futa')}</Button>

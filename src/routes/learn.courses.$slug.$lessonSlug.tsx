@@ -5,7 +5,7 @@ import { RichContentRenderer } from '@/components/editor/RichContentRenderer';
 import { SiteLayout } from '@/components/site/SiteLayout';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
-import { fetchPublicLesson } from '@/lib/sauti-api';
+import { fetchPublicLesson, isSautiApiConfigured } from '@/lib/sauti-api';
 import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/learn/courses/$slug/$lessonSlug')({
@@ -21,6 +21,7 @@ function LessonReaderPage() {
   const lessonQuery = useQuery({
     queryKey: ['public-lesson', slug, lessonSlug],
     queryFn: () => fetchPublicLesson(slug, lessonSlug),
+    enabled: isSautiApiConfigured(),
   });
 
   if (lessonQuery.isLoading) {

@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { articles } from "@/lib/content";
+import { ReviewNotice } from "@/components/ReviewNotice";
 import { useI18n } from "@/lib/i18n";
 import { seo } from "@/lib/seo";
 
@@ -25,7 +26,7 @@ function ArticlePage() {
         <Link to="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="h-4 w-4" /> {t("back")}</Link>
         <h1 className="mt-6 text-4xl font-extrabold text-plum dark:text-foreground">{article.title[lang]}</h1>
         <p className="mt-3 text-lg text-muted-foreground">{article.summary[lang]}</p>
-        <p className="mt-6 rounded-2xl bg-peach p-4 text-sm font-semibold">⚠ {t("review_pending")}</p>
+        <ReviewNotice review={article.review} variant="banner" className="mt-6" />
         <div className="mt-8 space-y-5 text-lg leading-relaxed">
           {article.body[lang].map((p, i) => <p key={i}>{p}</p>)}
         </div>

@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Vector" opacity="0.11" d="M19.25 4.08333H8.75C5.52834 4.08333 2.91667 6.69501 2.91667 9.91667V20.4167C2.91667 23.6383 5.52834 26.25 8.75 26.25H19.25C22.4717 26.25 25.0833 23.6383 25.0833 20.4167V9.91667C25.0833 6.69501 22.4717 4.08333 19.25 4.08333Z" fill="#786C99"/>
+<path id="Vector_2" d="M18.9583 2.33333H9.04167C5.49784 2.33333 2.625 5.20617 2.625 8.75V18.375C2.625 21.9188 5.49784 24.7917 9.04167 24.7917H18.9583C22.5022 24.7917 25.375 21.9188 25.375 18.375V8.75C25.375 5.20617 22.5022 2.33333 18.9583 2.33333Z" fill="url(#paint0_linear_0_553)" stroke-width="0.583333" stroke="white"/>
+<path id="Vector_3" opacity="0.85" d="M5.83333 6.41667C7.58333 4.27778 10.0139 3.30556 13.125 3.5" stroke-width="1.45833" stroke-linecap="round" stroke="white"/>
+<g id="Glyph">
+<path id="Vector_4" d="M9.37611 8.79813H12.266C12.5853 8.79813 12.844 9.0569 12.844 9.37611V12.266C12.844 12.5853 12.5853 12.844 12.266 12.844H9.37611C9.0569 12.844 8.79813 12.5853 8.79813 12.266V9.37611C8.79813 9.0569 9.0569 8.79813 9.37611 8.79813Z" stroke-width="1.51667" stroke-linecap="round" stroke-linejoin="round" stroke="#7963C9"/>
+<path id="Vector_5" d="M15.734 8.79813H18.6239C18.9431 8.79813 19.2019 9.0569 19.2019 9.37611V12.266C19.2019 12.5853 18.9431 12.844 18.6239 12.844H15.734C15.4147 12.844 15.156 12.5853 15.156 12.266V9.37611C15.156 9.0569 15.4147 8.79813 15.734 8.79813Z" stroke-width="1.51667" stroke-linecap="round" stroke-linejoin="round" stroke="#7963C9"/>
+<path id="Vector_6" d="M15.734 15.156H18.6239C18.9431 15.156 19.2019 15.4147 19.2019 15.734V18.6239C19.2019 18.9431 18.9431 19.2019 18.6239 19.2019H15.734C15.4147 19.2019 15.156 18.9431 15.156 18.6239V15.734C15.156 15.4147 15.4147 15.156 15.734 15.156Z" stroke-width="1.51667" stroke-linecap="round" stroke-linejoin="round" stroke="#7963C9"/>
+<path id="Vector_7" d="M9.37611 15.156H12.266C12.5853 15.156 12.844 15.4147 12.844 15.734V18.6239C12.844 18.9431 12.5853 19.2019 12.266 19.2019H9.37611C9.0569 19.2019 8.79813 18.9431 8.79813 18.6239V15.734C8.79813 15.4147 9.0569 15.156 9.37611 15.156Z" stroke-width="1.51667" stroke-linecap="round" stroke-linejoin="round" stroke="#7963C9"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_553" x1="2.625" y1="2.33333" x2="25.0815" y2="25.0814" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.34" stop-color="#EAE6FF"/>
+<stop offset="1" stop-color="#EAE6FF"/>
+</linearGradient>
+</defs>
+</svg>
