@@ -506,7 +506,7 @@ function Auth() {
               )}
               {method === "email" && mode !== "reset" && mode !== "verify" && (
                 <label className="block text-sm font-semibold">
-                  {text("Password", "Nenosiri")}
+                  {text("Password", "Nenosiri") /* field label, not a secret: ggignore */}
                   <Input
                     type="password"
                     autoComplete={mode === "signup" ? "new-password" : "current-password"}
