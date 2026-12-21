@@ -1,6 +1,38 @@
 import type { Lang } from "./i18n";
 
-export type Article = {
+// Clinical review lifecycle, mirroring the mobile app's content model. Only `approved` content with
+// complete reviewer details and an unexpired review may be presented as clinically reviewed.
+export type ReviewStatus = "draft" | "in_review" | "approved";
+
+export type ContentReview = {
+  review_status: ReviewStatus;
+  /** Full name of the qualified reviewer. */
+  reviewer_name?: string;
+  /** Professional licence or registration, e.g. "Nurse-midwife, TNMC reg. 12345". */
+  reviewer_license?: string;
+  /** ISO date (YYYY-MM-DD) of the approval. */
+  reviewed_at?: string;
+  /** ISO date (YYYY-MM-DD) by which it must be reviewed again. */
+  next_review_date?: string;
+  /** Guideline or reference the content is based on. */
+  source_citation?: string;
+};
+
+export const DRAFT_REVIEW: ContentReview = { review_status: "draft" };
+
+/** True only for approved content whose reviewer, licence, date and source are all recorded and still current. */
+export function isPublishable(review: ContentReview, today: Date = new Date()): boolean {
+  if (review.review_status !== "approved") return false;
+  const filled = (v?: string) => Boolean(v && v.trim());
+  if (!filled(review.reviewer_name) || !filled(review.reviewer_license) || !filled(review.reviewed_at) || !filled(review.source_citation)) return false;
+  if (review.next_review_date) {
+    const due = new Date(`${review.next_review_date}T23:59:59`);
+    if (Number.isNaN(due.getTime()) || due < today) return false;
+  }
+  return true;
+}
+
+type ArticleContent = {
   slug: string;
   topic: "reproductive" | "menstrual" | "maternal" | "child" | "nutrition";
   title: Record<Lang, string>;
@@ -8,9 +40,11 @@ export type Article = {
   body: Record<Lang, string[]>;
 };
 
-// Draft educational content. Every article shows "clinical review pending"
-// until reviewed by a qualified clinician.
-export const articles: Article[] = [
+export type Article = ArticleContent & { review: ContentReview };
+
+// Draft educational content. Every article shows the pilot notice until a qualified clinician
+// approves it: record the approval in `reviews` below, keyed by slug.
+const articleContent: ArticleContent[] = [
   {
     slug: "understanding-your-menstrual-cycle",
     topic: "menstrual",
@@ -146,3 +180,7 @@ export const faqs: { q: Record<Lang, string>; a: Record<Lang, string> }[] = [
   { q: { en: "Who can see my information?", sw: "Nani anaweza kuona taarifa zangu?" }, a: { en: "Only you, unless you explicitly consent to share specific information with a facility.", sw: "Wewe tu, isipokuwa ukitoa idhini ya kushiriki taarifa maalum na kituo." } },
   { q: { en: "Can I use it in Kiswahili?", sw: "Naweza kuitumia kwa Kiswahili?" }, a: { en: "Yes. Switch between Kiswahili and English anytime from the menu.", sw: "Ndiyo. Badilisha kati ya Kiswahili na Kiingereza wakati wowote kwenye menyu." } },
 ];
+
+const reviews: Partial<Record<string, ContentReview>> = {};
+
+export const articles: Article[] = articleContent.map((a) => ({ ...a, review: reviews[a.slug] ?? DRAFT_REVIEW }));

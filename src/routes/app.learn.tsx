@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { BookOpen, ArrowRight, Clock } from 'lucide-react';
 import { articles } from '@/lib/content';
+import { ReviewNotice } from '@/components/ReviewNotice';
 import { useI18n } from '@/lib/i18n';
 import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
@@ -74,7 +75,7 @@ function Learn() {
         {articles.map((a) => (
           <article key={a.slug} className="rounded-lg border bg-card p-6">
             <BookOpen className="mb-5 text-primary" />
-            <span className="text-xs font-semibold text-secondary-ink">{t('review_pending')}</span>
+            <ReviewNotice review={a.review} />
             <h2 className="mt-2 text-xl font-bold">{a.title[lang]}</h2>
             <p className="my-4 text-sm text-muted-foreground">{a.summary[lang]}</p>
             <details>
