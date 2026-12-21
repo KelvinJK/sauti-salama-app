@@ -2,7 +2,15 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import type { DeviceRecord } from "@/lib/device-vault";
 
 let store: DeviceRecord[] = [];
+let nutrition: unknown = null;
 vi.mock("@/lib/device-vault", () => ({
+  readDeviceNutrition: async () => structuredClone(nutrition),
+  writeDeviceNutrition: async (_o: string, _k: CryptoKey, v: unknown) => {
+    nutrition = structuredClone(v);
+  },
+  clearDeviceNutrition: async () => {
+    nutrition = null;
+  },
   readDeviceRecords: async () => structuredClone(store),
   mutateDeviceRecords: async (
     _o: string,
@@ -21,6 +29,7 @@ const key = {} as CryptoKey;
 
 describe("Moving guest device records into an account", () => {
   beforeEach(() => {
+    nutrition = null;
     store = [
       {
         id: "22222222-2222-4222-8222-222222222222",
@@ -53,7 +62,7 @@ describe("Moving guest device records into an account", () => {
         id: input.kind === "child" ? "44444444-4444-4444-8444-444444444444" : crypto.randomUUID(),
       };
     });
-    expect(moved).toBe(3);
+    expect(moved).toEqual({ records: 3, nutrition: 0 });
     expect(saved[0]?.kind).toBe("child");
     expect(saved.find((r) => r.kind === "growth")?.details["child_id"]).toBe(
       "44444444-4444-4444-8444-444444444444",
@@ -71,6 +80,83 @@ describe("Moving guest device records into an account", () => {
     ).rejects.toThrow("offline");
     expect(calls).toBeGreaterThan(1);
     expect(store.map((r) => r.kind).sort()).toEqual(["journal"]);
+  });
+});
+
+describe("Moving a guest's child meal plan into an account", () => {
+  const intake = {
+    age_months: 9,
+    breastfeeding_status: "partial",
+    allergies: ["peanut"],
+    budget_tier: "low",
+    region: "lake",
+    has_fridge: false,
+    pantry_items: [],
+  };
+  beforeEach(() => {
+    store = [
+      {
+        id: CHILD,
+        kind: "child",
+        record_date: "2026-03-01",
+        title: "Baby",
+        details: { notes: "" },
+      },
+    ];
+    nutrition = {
+      profile: {
+        ...intake,
+        id: "55555555-5555-4555-8555-555555555555",
+        child_record_id: CHILD,
+        updated_at: "2026-12-20T00:00:00Z",
+      },
+      timetable: {
+        id: "x",
+        profile_id: "y",
+        week_start: "2026-12-21",
+        age_band: "9-11m",
+        language: "sw",
+      },
+    };
+  });
+
+  it("re-points the plan at the saved child, saves it, then clears the device copy", async () => {
+    const plans: Array<Record<string, unknown>> = [];
+    const moved = await moveDeviceRecordsToAccount(
+      key,
+      async () => ({ id: "44444444-4444-4444-8444-444444444444" }),
+      "guest",
+      async (input) => {
+        plans.push(input as unknown as Record<string, unknown>);
+      },
+    );
+    expect(moved).toEqual({ records: 1, nutrition: 1 });
+    expect(plans).toHaveLength(1);
+    expect(plans[0]).toMatchObject({
+      profile_id: null,
+      child_record_id: "44444444-4444-4444-8444-444444444444",
+      language: "sw",
+      week_start: "2026-12-21",
+      intake,
+    });
+    expect(nutrition).toBeNull();
+    expect(store).toEqual([]);
+  });
+
+  it("keeps the plan on the device if the account save fails", async () => {
+    await expect(
+      moveDeviceRecordsToAccount(
+        key,
+        async () => ({ id: "44444444-4444-4444-8444-444444444444" }),
+        "guest",
+        async () => {
+          throw new Error("offline");
+        },
+      ),
+    ).rejects.toThrow("offline");
+    expect(nutrition).toMatchObject({
+      profile: { child_record_id: "44444444-4444-4444-8444-444444444444" },
+    });
   });
 });
 
