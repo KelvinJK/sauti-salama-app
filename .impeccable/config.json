@@ -1,0 +1,134 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/change-email.html"
+        ],
+        "createdAt": "2026-12-28T09:08:42.414Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/change-email.html"
+        ],
+        "createdAt": "2026-12-28T09:08:42.958Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/confirm-signup.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.008Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/confirm-signup.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.095Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/invite.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.176Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/invite.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.228Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/magic-link.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.289Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/magic-link.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.343Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/password-changed.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.392Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/password-changed.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.442Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/reauthentication.html"
+        ],
+        "createdAt": "2026-12-28T09:08:43.518Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/reauthentication.html"
+        ],
+        "createdAt": "2026-12-28T09:08:44.374Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/reset-password.html"
+        ],
+        "createdAt": "2026-12-28T09:08:47.860Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "supabase/templates/reset-password.html"
+        ],
+        "createdAt": "2026-12-28T09:08:50.775Z",
+        "reason": "user confirmed: approved Figma page 09 Emails; colours are the brand tokens color/purple and color/cream"
+      }
+    ]
+  }
+}

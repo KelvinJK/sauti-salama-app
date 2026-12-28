@@ -35,7 +35,8 @@ selfhost/setup.sh          # run again any time; applies only missing migrations
 2. Point the server's web server at `127.0.0.1:55621` for `api.sautisalama.health`, with TLS, and
    add the DNS record in Cloudflare. It must pass the visitor's address in `X-Forwarded-For`.
 3. Run `selfhost/backup.sh --verify` (it tests a restore), then schedule `selfhost/backup.sh` nightly.
-   Also keep an encrypted copy off the server.
+   `selfhost/pull-backup.sh` keeps an encrypted copy on a Mac: matching checksum, 14 days, passphrase in the
+   Keychain. To restore: `pull-backup.sh --decrypt FILE | pg_restore -d NEW_DATABASE`.
 4. Copy the data: `auth.users` and `auth.identities` first (password hashes carry over), then the
    `public` tables. Compare row counts on both sides.
 5. Update the hosting location in `src/lib/compliance-status.ts`, `/privacy` and

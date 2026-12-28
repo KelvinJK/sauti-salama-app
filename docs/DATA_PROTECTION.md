@@ -98,6 +98,7 @@ stored and no SMS is sent. A "discreet titles" option removes health details fro
 Tests: `src/test/privacy-and-export.test.ts` fails if a migration adds a user-owned table that the export
 does not include, and checks that the device wipe removes every vault entry.
 
+Backups are kept on the server and, encrypted, on the administrator's computer in Tanzania.
 Deleted data may persist in our nightly database backups until they expire (14 days) under the backup
 retention.
 
