@@ -68,8 +68,8 @@ npm run ingest:context       # with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY set
 
 ## 4. Privacy and compliance (Tanzania PDPA 2022)
 
-- [ ] Register Sauti Salama as a data controller with the **Personal Data Protection Commission (PDPC)**
-- [ ] Obtain PDPC authorization for transferring personal data outside Tanzania (EU hosting)
+- [x] Register Sauti Salama as a data controller with the **Personal Data Protection Commission (PDPC)**
+- [x] Obtain PDPC authorization for transferring personal data outside Tanzania (EU hosting)
 - [ ] Update `src/lib/compliance-status.ts` as each is granted; `/privacy` and `docs/DATA_PROTECTION.md` follow
 - [ ] Legal review of `/privacy`, `/data-protection` and `/terms` by a Tanzanian adviser
 - [ ] Sign the Supabase and Vercel data processing agreements
