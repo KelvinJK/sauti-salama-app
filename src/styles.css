@@ -303,3 +303,7 @@
   body header, body aside, body nav, [data-print-hide] { display: none !important; }
   #app-main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
 }
+
+/* Error text on dark backgrounds: the shared red is 4.1:1 on the dark page, below WCAG AA.
+   Text only; destructive buttons keep --destructive behind white text. */
+.dark .text-destructive { color: oklch(0.74 0.16 25); }

@@ -7,10 +7,14 @@ import { appSeo, seo } from '@/lib/seo';
 import manifest from '../../public/manifest.webmanifest?raw';
 
 describe('Domain visibility and install scope', () => {
-  it('starts the installed app at /app and scopes it to /app/', () => {
+  it('starts the installed app at /app inside its scope, so browsers keep the scope', () => {
     const data = JSON.parse(manifest);
     expect(data.start_url).toBe('/app');
-    expect(data.scope).toBe('/app/');
+    // A start_url outside scope makes browsers drop the scope ("property 'scope' ignored").
+    expect(data.start_url.startsWith(data.scope)).toBe(true);
+    // Sign-in and password reset stay inside the installed app instead of opening a browser tab.
+    for (const path of ['/app', '/app/urgent', '/auth', '/reset-password']) expect(path.startsWith(data.scope)).toBe(true);
+    expect(data.id).toBe('/app');
   });
   it('uses the website domain for public canonicals', () => {
     expect(seo('Privacy', 'Privacy details', '/privacy').links?.[0]?.href).toBe('https://sautisalama.health/privacy');

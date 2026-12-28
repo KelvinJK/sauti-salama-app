@@ -100,6 +100,45 @@ export function writeDeviceNutrition<T>(owner: string, key: CryptoKey, value: T)
   writes = task;
   return task;
 }
+export function clearDeviceNutrition(owner: string) {
+  const task = writes.catch(() => undefined).then(() => removeKeys([`${owner}:nutrition`]));
+  writes = task;
+  return task;
+}
+/** Every key this device holds for an owner: meta (PIN salt and check), records, nutrition, biometric. */
+export async function deviceVaultKeys(owner: string): Promise<string[]> {
+  const database = await db();
+  try {
+    return await new Promise((resolve, reject) => {
+      const request = database.transaction('vault', 'readonly').objectStore('vault').getAllKeys();
+      request.onsuccess = () => resolve(request.result.map(String).filter((k) => k.startsWith(`${owner}:`)));
+      request.onerror = () => reject(new Error('Device storage is unavailable.'));
+    });
+  } finally { database.close(); }
+}
+async function removeKeys(keys: string[]) {
+  if (!keys.length) return;
+  const database = await db();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const transaction = database.transaction('vault', 'readwrite');
+      const store = transaction.objectStore('vault');
+      for (const k of keys) store.delete(k);
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(new Error('Device storage failed. Nothing was deleted.'));
+      transaction.onabort = () => reject(new Error('Device storage failed. Nothing was deleted.'));
+    });
+  } finally { database.close(); }
+}
+/**
+ * Deletes everything this device holds for an owner, in one transaction: records, meal plans,
+ * the PIN check and biometric enrolment. Waits for pending writes so none lands afterwards.
+ */
+export function wipeDeviceVault(owner: string) {
+  const task = writes.catch(() => undefined).then(async () => { await removeKeys(await deviceVaultKeys(owner)); });
+  writes = task;
+  return task;
+}
 export function makeDeviceRecord(input: unknown): DeviceRecord {
   return { ...recordSchema.parse(input), id: crypto.randomUUID(), created_at: new Date().toISOString() };
 }

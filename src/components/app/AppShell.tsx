@@ -1,7 +1,8 @@
 import { DomainLink } from '@/components/DomainLink';
 import { Link, useLocation } from '@tanstack/react-router';
-import { Shield, UserRound, Heart, Search } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Shield, UserRound, Heart, Search, WifiOff } from 'lucide-react';
+import { useEffect, type ReactNode } from 'react';
+import { registerServiceWorker, useOffline } from '@/lib/register-sw';
 import logo from '@/assets/logo-mark.png';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/lib/i18n';
@@ -44,6 +45,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const tracking = ['/app/cycle', '/app/journal', '/app/check-ins'].some(p => pathname.startsWith(p));
   const current = activeTab(pathname);
   const quickExit = tracking || pathname === '/app/assistant' || pathname === '/app/home';
+  const offline = useOffline();
+  useEffect(() => { registerServiceWorker(); }, []);
   return <div className="min-h-screen bg-background">
     <a href="#app-main" className="sr-only focus:not-sr-only">{text('Skip to content', 'Ruka kwenda maudhui')}</a>
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b bg-card px-4 md:h-20 md:px-8">
@@ -55,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!welcome && <IconLink to="/app/profile" label={user ? text('Profile', 'Wasifu') : text('Sign in', 'Ingia')}><UserRound /></IconLink>}
       </div>
     </header>
+    {offline && <div role="status" className="sticky top-16 z-20 flex items-start gap-2 border-b bg-muted px-4 py-2.5 text-[14px] text-foreground md:top-20 md:px-8"><WifiOff className="mt-0.5 size-4 shrink-0" aria-hidden /><span>{text('Offline · Urgent help, saved guides, and your local records still work', 'Nje ya mtandao · Msaada wa dharura, miongozo na kumbukumbu zako bado zinafanya kazi')}</span></div>}
     {!welcome && <aside className="fixed bottom-0 left-0 top-20 hidden w-60 flex-col border-r bg-card p-5 md:flex">
       <p className="mb-5 px-3 text-xs font-bold uppercase text-muted-foreground">{text('My wellbeing', 'Ustawi wangu')}</p>
       <nav aria-label={text('App navigation', 'Urambazaji wa programu')} className="space-y-1">{tabs.map(tab => { const on = current === tab.to; return <Link key={tab.to} to={tab.to} aria-current={on ? 'page' : undefined} className={`flex h-12 items-center gap-3 rounded-[13px] px-3 text-base transition-colors ${on ? 'bg-accent font-bold text-primary' : 'text-muted-foreground hover:bg-muted'}`}><img src={on ? tab.active : tab.icon} alt="" width={28} height={28} className="size-7" />{text(tab.en, tab.sw)}</Link>; })}</nav>

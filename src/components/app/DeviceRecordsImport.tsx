@@ -6,14 +6,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { saveRecord } from "@/lib/app.functions";
 import { useAppText } from "@/lib/app-copy";
-import { readDeviceRecords, unlockVault, validPin, vaultConfigured } from "@/lib/device-vault";
-import { GUEST_OWNER, moveDeviceRecordsToAccount } from "@/lib/device-import";
+import { unlockVault, validPin, vaultConfigured } from "@/lib/device-vault";
+import { GUEST_OWNER, deviceHasData, moveDeviceRecordsToAccount } from "@/lib/device-import";
+import { saveNutrition } from "@/lib/nutrition.functions";
 
 // Shown to a registered account holder when this device still holds records
 // saved before they signed in. Those records only exist on this device until moved.
 export function DeviceRecordsImport() {
   const text = useAppText();
   const save = useServerFn(saveRecord);
+  const savePlan = useServerFn(saveNutrition);
   const queryClient = useQueryClient();
   const [hasVault, setHasVault] = useState(false);
   const [pin, setPin] = useState(""),
@@ -42,7 +44,7 @@ export function DeviceRecordsImport() {
     setBusy(true);
     try {
       const key = await unlockVault(GUEST_OWNER, pin);
-      if ((await readDeviceRecords(GUEST_OWNER, key)).length === 0) {
+      if (!(await deviceHasData(key))) {
         setDone(
           text(
             "There are no device records left to move.",
@@ -55,13 +57,19 @@ export function DeviceRecordsImport() {
       const moved = await moveDeviceRecordsToAccount(
         key,
         (input) => save({ data: input }) as Promise<{ id: string }>,
+        GUEST_OWNER,
+        (input) => savePlan({ data: input }),
       );
       await queryClient.invalidateQueries({ queryKey: ["records"] });
+      await queryClient.invalidateQueries({ queryKey: ["nutrition"] });
+      const plan = moved.nutrition
+        ? text(" Your child meal plan moved too.", " Mpango wa chakula wa mtoto nao umehamishwa.")
+        : "";
       setDone(
         text(
-          `${moved} records moved to your account. They are now kept safely even if you change phones.`,
-          `Kumbukumbu ${moved} zimehamishiwa kwenye akaunti yako. Sasa zimehifadhiwa hata ukibadilisha simu.`,
-        ),
+          `${moved.records} records moved to your account. They are now kept safely even if you change phones.`,
+          `Kumbukumbu ${moved.records} zimehamishiwa kwenye akaunti yako. Sasa zimehifadhiwa hata ukibadilisha simu.`,
+        ) + plan,
       );
       setHasVault(false);
     } catch (e) {

@@ -28,6 +28,13 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     void vaultConfigured(owner).then(value => { if (active) { setConfigured(value); setReady(true); } }).catch(() => { if (active) { setConfigured(false); setReady(true); } });
     return () => { active = false; pending.current.splice(0).forEach(p => p.reject(new Error('Vault closed.'))); };
   }, [owner]);
+  // Re-read what is stored after any change, so a wiped vault offers to set a new PIN.
+  useEffect(() => {
+    let active = true;
+    void vaultConfigured(owner).then(v => { if (active) setConfigured(v); }).catch(() => undefined);
+    void biometricEnrolled(owner).then(v => { if (active) setBioOn(v); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [owner, revision]);
   useEffect(() => {
     let hiddenAt = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
