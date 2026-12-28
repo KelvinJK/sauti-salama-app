@@ -87,8 +87,8 @@ function Privacy() {
       <h2>{text("Data stored outside Tanzania", "Data inayohifadhiwa nje ya Tanzania")}</h2>
       <p>
         {text(
-          `Account data is stored by ${COMPLIANCE.hosting.database} and processed on servers run by ${COMPLIANCE.hosting.servers}. This is a transfer of personal data outside Tanzania. The European Union has comprehensive data protection law, and both providers process the data on our instructions under their data processing terms.`,
-          `Data ya akaunti huhifadhiwa na ${COMPLIANCE.hosting.database} na kushughulikiwa kwenye seva za ${COMPLIANCE.hosting.servers}. Huu ni uhamishaji wa taarifa binafsi nje ya Tanzania. Umoja wa Ulaya una sheria kamili za ulinzi wa data, na watoa huduma wote wawili hushughulikia data kwa maelekezo yetu chini ya masharti yao ya ushughulikiaji wa data.`,
+          `Account data is stored on ${COMPLIANCE.hosting.database} and processed on servers run by ${COMPLIANCE.hosting.servers}. This is a transfer of personal data outside Tanzania. The United Kingdom and the European Union both have comprehensive data protection law.`,
+          `Data ya akaunti huhifadhiwa kwenye ${COMPLIANCE.hosting.database} na kushughulikiwa kwenye seva za ${COMPLIANCE.hosting.servers}. Huu ni uhamishaji wa taarifa binafsi nje ya Tanzania. Uingereza na Umoja wa Ulaya zote zina sheria kamili za ulinzi wa data.`,
         )}
         {PHONE_SIGN_IN &&
           text(
@@ -141,8 +141,8 @@ function Privacy() {
       </ul>
       <p>
         {text(
-          "After deletion, copies may remain in encrypted backups for a short period until those backups expire. Downloaded files are outside the app's protection, so keep them safe. Never share your PIN or password.",
-          "Baada ya kufuta, nakala zinaweza kubaki kwenye hifadhi rudufu zilizosimbwa kwa muda mfupi hadi hifadhi hizo ziishe muda. Faili zilizopakuliwa ziko nje ya ulinzi wa programu, hivyo zilinde. Usishiriki PIN au nenosiri lako.",
+          "After deletion, copies may remain in our backups for up to 14 days, until those backups are deleted. Downloaded files are outside the app's protection, so keep them safe. Never share your PIN or password.",
+          "Baada ya kufuta, nakala zinaweza kubaki kwenye hifadhi rudufu zetu kwa hadi siku 14, hadi hifadhi hizo zifutwe. Faili zilizopakuliwa ziko nje ya ulinzi wa programu, hivyo zilinde. Usishiriki PIN au nenosiri lako.",
         )}
       </p>
 
