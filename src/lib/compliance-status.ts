@@ -5,7 +5,7 @@ export type PdpcStep = "not_yet" | "applied" | "granted";
 
 export const COMPLIANCE = {
   /** Registration of Sauti Salama as a data controller with the PDPC. */
-  pdpcRegistration: "not_yet" as PdpcStep,
+  pdpcRegistration: "granted" as PdpcStep,
   /** PDPC authorization to transfer personal data outside Tanzania (hosting in Ireland). */
   crossBorderAuthorization: "not_yet" as PdpcStep,
   /** Where account data is stored and processed. */

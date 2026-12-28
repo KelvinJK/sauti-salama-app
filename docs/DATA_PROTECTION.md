@@ -53,7 +53,7 @@ consent-based sharing process exists.
 | Server functions | Vercel, Dublin (`dub1`) | `vite.config.ts` |
 | SMS codes (only if `VITE_ENABLE_PHONE_AUTH=true`) | SMS provider configured in Supabase | Supabase Auth → Phone |
 | Optional assistant server answers (only if `VITE_ASSISTANT_SERVER_RAG=true` and the user opts in) | Question text sent to Anthropic, USA; never records | Vercel env |
-| PDPC registration as data controller | **Not yet granted** | `src/lib/compliance-status.ts` |
+| PDPC registration as data controller | Granted (confirmed by the owner, 28 December 2026) | `src/lib/compliance-status.ts` |
 | PDPC authorization for transfer outside Tanzania | **Not yet granted** | `src/lib/compliance-status.ts` |
 
 Keep `compliance-status.ts` truthful: the public pages read it directly.
@@ -120,7 +120,7 @@ Six actions are counted for partner and Ministry reporting: `learn_view`, `nutri
 
 ## Open items
 
-- PDPC registration and cross-border transfer authorization (then update `compliance-status.ts`).
+- PDPC cross-border transfer authorization (then update `compliance-status.ts`).
 - Legal review of `/privacy` and this document.
 - Licensed clinician sign-off for health content (`review_status`).
 - Custom SMTP so confirmation and reset emails reach users.

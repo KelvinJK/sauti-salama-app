@@ -1,0 +1,102 @@
+# Sauti Salama's backend without hosted Supabase: Postgres, sign-in and the data API.
+# The app's code does not change; it only gets a new address and new keys. See README.md.
+name: sauti-backend
+
+services:
+  # Only with `--profile db`. Leave it out to use a Postgres already on the machine.
+  db:
+    image: pgvector/pgvector:pg17
+    profiles: [db]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "127.0.0.1:${DB_PUBLISH_PORT:-55632}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  auth:
+    image: public.ecr.aws/supabase/gotrue:v2.200.0
+    restart: unless-stopped
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: ${PUBLIC_API_URL}/auth/v1
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${AUTH_DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=disable
+      GOTRUE_SITE_URL: ${SITE_URL}
+      GOTRUE_URI_ALLOW_LIST: ${REDIRECT_URLS}
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_CORS_ALLOWED_HEADERS: "apikey,x-client-info,x-supabase-api-version"
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_MAILER_OTP_LENGTH: 6
+      GOTRUE_MAILER_OTP_EXP: 3600
+      GOTRUE_SMTP_MAX_FREQUENCY: 60s
+      GOTRUE_PASSWORD_MIN_LENGTH: 8
+      GOTRUE_PASSWORD_REQUIRED_CHARACTERS: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:0123456789"
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true"
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true"
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: ${EMAILS_PER_HOUR:-60}
+      GOTRUE_RATE_LIMIT_HEADER: X-Forwarded-For
+      # Cloudflare Email Sending: smtp.mx.cloudflare.net, 465, user "api_token", password = API token.
+      GOTRUE_SMTP_HOST: ${SMTP_HOST}
+      GOTRUE_SMTP_PORT: ${SMTP_PORT}
+      GOTRUE_SMTP_USER: ${SMTP_USER}
+      GOTRUE_SMTP_PASS: ${SMTP_PASS}
+      GOTRUE_SMTP_ADMIN_EMAIL: ${SMTP_FROM}
+      GOTRUE_SMTP_SENDER_NAME: Sauti Salama
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: "Your Sauti Salama code / Msimbo wako"
+      GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "Sign in to Sauti Salama / Ingia Sauti Salama"
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: "Reset your Sauti Salama password / Badilisha nenosiri lako"
+      GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: "Confirm your new email / Thibitisha barua pepe mpya"
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://gateway:8080/templates/confirm-signup.html
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://gateway:8080/templates/magic-link.html
+      GOTRUE_MAILER_TEMPLATES_RECOVERY: http://gateway:8080/templates/reset-password.html
+      GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://gateway:8080/templates/change-email.html
+      GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
+
+  api:
+    image: public.ecr.aws/supabase/postgrest:v14.18
+    restart: unless-stopped
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${API_DB_PASSWORD}@${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=disable
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_EXTRA_SEARCH_PATH: public,extensions
+      PGRST_DB_MAX_ROWS: 1000
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_OPENAPI_MODE: disabled
+
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-55621}:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../supabase/templates:/templates:ro
+
+  # Only with `--profile dev`: catches every email so nothing is really sent.
+  mail:
+    image: public.ecr.aws/supabase/mailpit:v1.31.3
+    profiles: [dev]
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-55634}:8025"
+
+volumes:
+  db-data:
