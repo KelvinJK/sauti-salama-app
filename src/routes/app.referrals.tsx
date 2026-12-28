@@ -3,18 +3,19 @@ import { useState } from 'react';
 import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
 import { useAppText } from '@/lib/app-copy';
+import { useI18n } from '@/lib/i18n';
 import { appSeo as seo } from '@/lib/seo';
 import { CheckCircle, Copy, Download } from 'lucide-react';
 import { usePrivateRecords } from '@/components/app/usePrivateRecords';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { SHOW_EXAMPLE_FACILITIES } from '@/lib/feature-flags';
+import { facilitiesRepo } from '@/lib/repositories';
 import type { Facility } from '@/lib/facilities';
+import { trackImpact } from '@/lib/track-impact';
 
 export const Route = createFileRoute('/app/referrals')({ staticData: { sitemap: false }, head: () => seo('My referrals', 'Referral status and explicit-consent healthcare sharing.'), component: Referrals });
 
 function Referrals(){ 
-  const text = useAppText(); 
+  const text = useAppText(); const { lang } = useI18n(); 
   const [consented, setConsented] = useState(false);
   const [shared, setShared] = useState(false);
   const [selectedFacility, setSelectedFacility] = useState('');
@@ -25,10 +26,8 @@ function Referrals(){
   const { data: facilities } = useQuery({
     queryKey: ['facilities-for-referral'],
     queryFn: async () => {
-      let q = supabase.from('facilities').select('*').order('name');
-      if (!SHOW_EXAMPLE_FACILITIES) q = q.eq('is_example', false);
-      const { data } = await q;
-      return (data ?? []) as Facility[];
+      const rows = (await facilitiesRepo.listPublic().catch(() => [])) as Facility[];
+      return [...rows].sort((a, b) => a.name.localeCompare(b.name));
     },
   });
 
@@ -42,6 +41,7 @@ function Referrals(){
   function prepare() {
     setNote(generateNote());
     setShared(true);
+    trackImpact({ event_type: "referral_note_created", language: lang });
   }
 
   function copyNote() {

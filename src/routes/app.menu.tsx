@@ -20,6 +20,7 @@ import iExport from '@/assets/sauti-icons/item-export.svg';
 import iReferral from '@/assets/sauti-icons/item-referral.svg';
 import iAssistant from '@/assets/sauti-icons/item-assistant.svg';
 import chevron from '@/assets/sauti-icons/chevron.svg';
+import { useStaffRoles } from '@/components/app/StaffGate';
 
 type AppPath = '/app/profile' | '/app/journal' | '/app/children' | '/app/growth' | '/app/referrals' | '/app/assistant' | '/app/pregnancy' | '/app/antenatal' | '/app/nutrition' | '/app/admin-facilities';
 type Item = { to: AppPath | '/privacy'; en: [string, string]; sub: [string, string]; icon: string; tile: string };
@@ -71,7 +72,25 @@ function Menu() {
           <div className="flex items-center justify-between gap-3 border-t pt-3"><span className="text-[15px] font-bold text-plum dark:text-foreground">{text('Light or dark theme', 'Mandhari angavu au giza')}</span><ThemeToggle className="min-h-11 min-w-11 rounded-lg" /></div>
         </div>
       </section>
-      <p className="text-sm text-muted-foreground"><Link to="/app/admin-facilities" className="underline">{text('Facility review team', 'Timu ya ukaguzi wa vituo')}</Link></p>
+      <StaffLinks />
     </div>
   </div>;
+}
+
+/** Links to staff pages, shown only to accounts with the admin or clinician role. */
+function StaffLinks() {
+  const text = useAppText();
+  const { data: roles } = useStaffRoles();
+  if (!roles || (!roles.admin && !roles.clinician)) return null;
+  const links: { to: '/app/admin-review' | '/app/admin-impact' | '/app/admin-facilities'; label: string }[] = [
+    { to: '/app/admin-review', label: text('Clinical review', 'Ukaguzi wa kitabibu') },
+    ...(roles.admin ? [
+      { to: '/app/admin-impact' as const, label: text('Impact report', 'Ripoti ya matokeo') },
+      { to: '/app/admin-facilities' as const, label: text('Manage facilities', 'Simamia vituo') },
+    ] : []),
+  ];
+  return <section aria-labelledby="menu-staff" className="rounded-[18px] border bg-card p-4">
+    <h2 id="menu-staff" className="text-[15px] font-bold text-plum dark:text-foreground">{text('Review team', 'Timu ya ukaguzi')}</h2>
+    <ul className="mt-2">{links.map(l => <li key={l.to}><Link to={l.to} className="flex min-h-11 items-center text-base font-semibold text-primary underline-offset-2 hover:underline">{l.label}</Link></li>)}</ul>
+  </section>;
 }

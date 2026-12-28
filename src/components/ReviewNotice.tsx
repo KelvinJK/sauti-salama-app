@@ -1,4 +1,6 @@
 import { isPublishable, type ContentReview } from "@/lib/content";
+import type { ContentKey } from "@/lib/content-reviews";
+import { useEffectiveReview } from "@/lib/live-reviews";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -7,15 +9,19 @@ import { cn } from "@/lib/utils";
  * content, so nothing in the app claims a clinical review that has not happened.
  */
 export function ReviewNotice({
-  review,
+  review: codeReview,
+  contentKey,
   variant = "inline",
   className,
 }: {
   review: ContentReview;
+  /** The item's key in the sign-off audit trail. A recorded decision replaces `review`. */
+  contentKey?: ContentKey;
   variant?: "inline" | "banner";
   className?: string;
 }) {
   const { lang, t } = useI18n();
+  const review = useEffectiveReview(codeReview, contentKey);
   if (isPublishable(review)) {
     const line =
       lang === "sw"

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+import { facilitiesRepo } from "@/lib/repositories";
 import { SHOW_EXAMPLE_FACILITIES } from "./feature-flags";
 import type { Facility } from "./facilities";
 
@@ -279,13 +279,7 @@ export const FALLBACK_FACILITIES: DirectoryFacility[] = [
 export function useFacilityDirectory() {
   const query = useQuery({
     queryKey: ["facilities"],
-    queryFn: async () => {
-      let q = supabase.from("facilities").select("*").order("district").order("name");
-      if (!SHOW_EXAMPLE_FACILITIES) q = q.eq("is_example", false);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data as unknown as DirectoryFacility[];
-    },
+    queryFn: async () => (await facilitiesRepo.listPublic()) as unknown as DirectoryFacility[],
   });
   const facilities = query.data && query.data.length > 0 ? query.data : FALLBACK_FACILITIES;
   return { ...query, facilities };

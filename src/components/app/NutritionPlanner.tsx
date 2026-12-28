@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { isPublishable } from "@/lib/content";
+import { NUTRITION_DATASET_ID, type ContentKey } from "@/lib/content-reviews";
+import { useEffectiveReview } from "@/lib/live-reviews";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -48,6 +51,7 @@ import { useAppAuth } from "./AuthProvider";
 import { useVault } from "./VaultProvider";
 import { usePrivateRecords } from "./usePrivateRecords";
 import iNutrition from "@/assets/sauti-icons/feature-nutrition.svg";
+import { trackImpact } from "@/lib/track-impact";
 
 type Lang = "en" | "sw";
 type Form = NutritionIntake & { red_flags: RedFlag[] };
@@ -63,11 +67,14 @@ const blank: Form = {
 };
 type GuestStore = SavedNutrition;
 
+const NUTRITION_KEY: ContentKey = { type: "nutrition", id: NUTRITION_DATASET_ID };
+
 function toggle<T>(list: T[], value: T) {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
 export function NutritionPlanner() {
+  const review = useEffectiveReview(nutritionReview, NUTRITION_KEY);
   const { lang } = useI18n() as { lang: Lang };
   const text = useAppText();
   const { user } = useAppAuth();
@@ -143,6 +150,7 @@ export function NutritionPlanner() {
     setForm(next);
     // Pure, on-device calculation: no network request.
     setPlan(planNutrition(next));
+    trackImpact({ event_type: "nutrition_plan_generated", region: next.region, language: lang });
     setDay(0);
     requestAnimationFrame(() => document.getElementById("meal-plan")?.focus());
   }
@@ -218,7 +226,7 @@ export function NutritionPlanner() {
   async function copyPlan() {
     if (!plan) return;
     try {
-      await navigator.clipboard.writeText(planAsText(plan, lang));
+      await navigator.clipboard.writeText(planAsText(plan, lang, isPublishable(review)));
       toast.success(text("Plan copied.", "Mpango umenakiliwa."));
     } catch {
       toast.error(
@@ -248,9 +256,14 @@ export function NutritionPlanner() {
           </p>
         </div>
       </div>
-      <ReviewNotice review={nutritionReview} variant="banner" className="mb-2" />
+      <ReviewNotice
+        review={nutritionReview}
+        contentKey={NUTRITION_KEY}
+        variant="banner"
+        className="mb-2"
+      />
       <p className="mb-6 text-sm text-muted-foreground">
-        {text("Source", "Chanzo")}: {nutritionReview.source_citation}
+        {text("Source", "Chanzo")}: {review.source_citation}
       </p>
 
       {urgent.length > 0 && <UrgentBanner flags={urgent} lang={lang} />}
@@ -745,7 +758,7 @@ function swapLine(from: FoodKey, to: FoodKey[], lang: Lang): string {
     : `Made with ${made} instead of ${foods[from].name.en}`;
 }
 
-function planAsText(plan: NutritionResult, lang: Lang): string {
+function planAsText(plan: NutritionResult, lang: Lang, reviewed: boolean): string {
   const t = (w: Words) => w[lang];
   const lines: string[] = [
     `${lang === "sw" ? "Mpango wa milo" : "Meal plan"}: ${t(bandRules[plan.band].label)}`,
@@ -764,11 +777,12 @@ function planAsText(plan: NutritionResult, lang: Lang): string {
     lines.push(`${t(shopCategoryCopy[g.category])}: ${g.items.map((i) => t(i.name)).join(", ")}`);
   lines.push("", lang === "sw" ? "Andaa mapema" : "Prep ahead");
   for (const s of plan.prep.steps) lines.push(`- ${t(s.title)} (${t(s.keeps)})`);
-  lines.push(
-    "",
-    lang === "sw"
-      ? "Maudhui ya majaribio: bado hayajakaguliwa kitabibu."
-      : "Pilot content: not yet clinically reviewed.",
-  );
+  if (!reviewed)
+    lines.push(
+      "",
+      lang === "sw"
+        ? "Maudhui ya majaribio: bado hayajakaguliwa kitabibu."
+        : "Pilot content: not yet clinically reviewed.",
+    );
   return lines.join("\n");
 }

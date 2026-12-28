@@ -32,6 +32,8 @@ consent-based sharing process exists.
 | Facility directory, knowledge base | `public.facilities`, `public.knowledge_*` | Public read; editable by admins |
 | Guest records and meal plan (not signed in) | Encrypted vault in the browser (IndexedDB, AES-GCM, PIN-derived key) | Only on that device; never sent to the server |
 | Offline copies of public screens and guides | Browser CacheStorage (service worker) | Public content only — see "Offline storage" |
+| Clinician sign-offs: decision, reviewer name and licence, source, notes, dates | `public.content_reviews` (append-only) | Admins and clinicians; the public sees the decision, name, licence and dates, never the notes or the reviewer's account |
+| Anonymous impact counts: action, topic, broad zone, language, date | `public.impact_events` | Admins only; written only by the server — see "Anonymous impact counts" |
 
 ## Adults only, and adolescents
 
@@ -98,6 +100,23 @@ does not include, and checks that the device wipe removes every vault entry.
 
 Deleted data may persist in Supabase's encrypted backups until they expire under the project's backup
 retention.
+
+## Anonymous impact counts
+
+Six actions are counted for partner and Ministry reporting: `learn_view`, `nutrition_plan_generated`,
+`assistant_query_topic`, `urgent_help_opened`, `facility_viewed`, `referral_note_created`.
+
+- Each row holds only the event type, an optional topic from a fixed list, an optional broad zone
+  (five zones, never a district or facility), the app language and the date. Database `CHECK`
+  constraints refuse anything else; `src/test/impact.test.ts` fails if a column is added.
+- No user id, session, IP address, user agent or typed text. The server function that records an
+  event reads nothing from the request. For the assistant only the kind of answer is recorded
+  (urgent, refusal, unanswered, or the topic of its first source), never the question.
+- Not sent when offline, or when the browser sends Global Privacy Control or Do Not Track.
+- Admins read grouped counts. CSV and JSON exports show any count below 5 as `<5`.
+- Because nothing identifies a person, the counts are not personal data under PDPA 2022; we still
+  disclose them on `/privacy`.
+- Anyone can send a count, so totals can be inflated by abuse. Treat them as indicative.
 
 ## Open items
 

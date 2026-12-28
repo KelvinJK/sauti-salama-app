@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Languages } from "lucide-react";
 import mascot from "@/assets/mascot.png";
 import phonePreview from "@/assets/phone-preview.png";
-import santaSleigh from "@/assets/santa-sleigh.png";
+import { SeasonalSleigh } from "@/components/site/SeasonalSleigh";
+import { seasonalTheme } from "@/lib/seasonal";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Features, HowSteps, PrivacyPoints, FaqList, SectionHead } from "@/components/site/sections";
 import { useI18n } from "@/lib/i18n";
@@ -43,18 +44,8 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden bg-gradient-soft">
-        <div aria-hidden="true" className="pointer-events-none relative h-28 w-full overflow-hidden sm:h-32 md:h-36">
-          <div className="santa-sleigh-flight santa-sleigh-flight-hero absolute left-0 top-2 sm:top-3">
-            <img
-              src={santaSleigh}
-              alt=""
-              width={728}
-              height={320}
-              className="santa-sleigh-bob h-24 w-auto max-w-none select-none drop-shadow-[0_12px_20px_rgba(32,12,64,0.18)] sm:h-28 md:h-32"
-            />
-          </div>
-        </div>
-        <div className="container-page grid items-center gap-10 pb-16 pt-2 md:grid-cols-2 md:gap-12 md:pb-24 md:pt-4">
+        <SeasonalSleigh placement="hero" />
+        <div className={`container-page grid items-center gap-10 pb-16 md:grid-cols-2 md:gap-12 md:pb-24 ${seasonalTheme() === "december" ? "pt-2 md:pt-4" : "pt-12 md:pt-20"}`}>
           <div>
             <p className="mb-4 inline-block rounded-full bg-card px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-secondary-ink shadow-emboss">{t("positioning")}</p>
             <h1 className="text-5xl font-extrabold leading-[1.05] text-plum dark:text-foreground md:text-6xl">
