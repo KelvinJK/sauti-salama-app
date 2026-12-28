@@ -7,6 +7,7 @@ services:
   db:
     image: pgvector/pgvector:pg17
     profiles: [db]
+    mem_limit: 768m
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -19,6 +20,7 @@ services:
 
   auth:
     image: public.ecr.aws/supabase/gotrue:v2.200.0
+    mem_limit: 192m
     restart: unless-stopped
     extra_hosts: ["host.docker.internal:host-gateway"]
     environment:
@@ -71,6 +73,7 @@ services:
 
   api:
     image: public.ecr.aws/supabase/postgrest:v14.18
+    mem_limit: 256m
     restart: unless-stopped
     extra_hosts: ["host.docker.internal:host-gateway"]
     environment:
@@ -84,6 +87,7 @@ services:
 
   gateway:
     image: caddy:2-alpine
+    mem_limit: 96m
     restart: unless-stopped
     ports:
       - "127.0.0.1:${GATEWAY_PORT:-55621}:8080"
