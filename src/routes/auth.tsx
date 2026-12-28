@@ -17,8 +17,11 @@ import { appSeo as seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/auth")({
   staticData: { sitemap: false },
-  validateSearch: (s: Record<string, unknown>): { next?: string } =>
-    typeof s["next"] === "string" ? { next: s["next"] } : {},
+  validateSearch: (s: Record<string, unknown>): { next?: string; mode?: "reset" } => ({
+    ...(typeof s["next"] === "string" ? { next: s["next"] } : {}),
+    // The "password changed" email links straight to the reset form.
+    ...(s["mode"] === "reset" ? { mode: "reset" as const } : {}),
+  }),
   head: () =>
     seo(
       "Sign in or create an account",
@@ -57,7 +60,7 @@ function Auth() {
   const { lang } = useI18n();
   const navigate = useNavigate();
   const { user } = useAppAuth();
-  const { next: rawNext } = Route.useSearch();
+  const { next: rawNext, mode: startMode } = Route.useSearch();
   const next = rawNext ? oauthReturnPath(rawNext) : "";
   const returnUrl = () =>
     next && next !== "/"
@@ -76,7 +79,7 @@ function Auth() {
 
   const phoneOn = phoneAuthEnabled();
   const [method, setMethod] = useState<Method>("email");
-  const [mode, setMode] = useState<Mode>("login");
+  const [mode, setMode] = useState<Mode>(startMode ?? "login");
   const [email, setEmail] = useState(""),
     [phone, setPhone] = useState(""),
     [sentTo, setSentTo] = useState(""),
