@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ingest:context": "node scripts/ingest-context.ts"
+    "ingest:context": "node scripts/ingest-context.ts",
+    "build:emails": "node scripts/build-emails.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

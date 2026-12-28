@@ -62,6 +62,13 @@ services:
       GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "Sign in to Sauti Salama / Ingia Sauti Salama"
       GOTRUE_MAILER_SUBJECTS_RECOVERY: "Reset your Sauti Salama password / Badilisha nenosiri lako"
       GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: "Confirm your new email / Thibitisha barua pepe mpya"
+      GOTRUE_MAILER_SUBJECTS_INVITE: "You're invited to Sauti Salama / Umealikwa Sauti Salama"
+      GOTRUE_MAILER_SUBJECTS_REAUTHENTICATION: "Confirm it's you / Thibitisha kuwa ni wewe"
+      GOTRUE_MAILER_SUBJECTS_PASSWORD_CHANGED_NOTIFICATION: "Your password was changed / Nenosiri lako limebadilishwa"
+      GOTRUE_MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED: "true"
+      GOTRUE_MAILER_TEMPLATES_INVITE: http://gateway:8080/templates/invite.html
+      GOTRUE_MAILER_TEMPLATES_REAUTHENTICATION: http://gateway:8080/templates/reauthentication.html
+      GOTRUE_MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION: http://gateway:8080/templates/password-changed.html
       GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://gateway:8080/templates/confirm-signup.html
       GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://gateway:8080/templates/magic-link.html
       GOTRUE_MAILER_TEMPLATES_RECOVERY: http://gateway:8080/templates/reset-password.html
