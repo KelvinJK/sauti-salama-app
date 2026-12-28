@@ -32,7 +32,7 @@ const tabSections: Record<(typeof tabs)[number]['to'], string[]> = {
   '/app/learn': ['/app/learn'],
   '/app/cycle': ['/app/cycle', '/app/journal', '/app/check-ins'],
   '/app/care': ['/app/care', '/app/urgent', '/app/pregnancy', '/app/antenatal', '/app/postnatal', '/app/children', '/app/growth', '/app/nutrition', '/app/find-care', '/app/referrals', '/app/assistant'],
-  '/app/menu': ['/app/menu', '/app/profile', '/app/admin-contact', '/app/admin-courses', '/app/admin-facilities'],
+  '/app/menu': ['/app/menu', '/app/profile', '/app/admin-contact', '/app/admin-courses', '/app/admin-facilities', '/app/admin-review', '/app/admin-impact'],
 };
 export function activeTab(pathname: string) {
   return tabs.find(t => tabSections[t.to].some(p => pathname === p || pathname.startsWith(`${p}/`)))?.to;

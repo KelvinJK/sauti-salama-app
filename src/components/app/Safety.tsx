@@ -1,12 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { EyeOff, Phone, ChevronDown, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { useAppText } from '@/lib/app-copy';
 import { EMERGENCY_NUMBER } from '@/lib/device-vault';
 import { crisisLines, dangerSignGroups, formatDialNumber, type CrisisLine } from '@/lib/urgent-help';
 import { useVault } from './VaultProvider';
+import { trackImpact } from '@/lib/track-impact';
 
 export function QuickExit() {
   const { lock } = useVault(); const text = useAppText();
@@ -36,6 +38,8 @@ export function UrgentHelpContent({ onNavigate, headingLevel = 'h3' }: { onNavig
   const text = useAppText();
   const H = headingLevel;
   const lineById = (id: CrisisLine['id']) => crisisLines.find((l) => l.id === id);
+  const { lang } = useI18n();
+  useEffect(() => { trackImpact({ event_type: 'urgent_help_opened', language: lang }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row">

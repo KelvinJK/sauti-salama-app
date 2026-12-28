@@ -9,8 +9,7 @@ import { useI18n } from '@/lib/i18n';
 import { appSeo as seo } from '@/lib/seo';
 import { searchContent, type SearchResult } from '@/lib/search';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
-import { SHOW_EXAMPLE_FACILITIES } from '@/lib/feature-flags';
+import { facilitiesRepo } from '@/lib/repositories';
 import type { Facility } from '@/lib/facilities';
 
 export const Route = createFileRoute('/app/search')({
@@ -41,10 +40,8 @@ function SearchPage() {
   const { data: facilities = [] } = useQuery({
     queryKey: ['facilities-for-search'],
     queryFn: async () => {
-      let q = supabase.from('facilities').select('*').order('name');
-      if (!SHOW_EXAMPLE_FACILITIES) q = q.eq('is_example', false);
-      const { data } = await q;
-      return (data ?? []) as Facility[];
+      const rows = (await facilitiesRepo.listPublic().catch(() => [])) as Facility[];
+      return [...rows].sort((a, b) => a.name.localeCompare(b.name));
     },
   });
 

@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, CalendarHeart, Baby, Sprout, Salad, NotebookPen, ShieldCheck, Lock, Download, ChevronDown, ChevronRight } from "lucide-react";
+import { BookOpen, Baby, Salad, ShieldCheck, Lock, Download, ChevronDown, ChevronRight, MapPin, MessageCircle } from "lucide-react";
 import { useI18n, type TKey } from "@/lib/i18n";
 import { faqs } from "@/lib/content";
 
-const featureList: { k: TKey; d: TKey; icon: typeof BookOpen; bg: string; to: "/learn" | "/app" }[] = [
+const featureList: { k: TKey; d: TKey; icon: typeof BookOpen; bg: string; to: "/learn" | "/app" | "/find-care" | "/data-protection" }[] = [
   { k: "f1", d: "f1d", icon: BookOpen, bg: "bg-lavender", to: "/learn" },
-  { k: "f2", d: "f2d", icon: CalendarHeart, bg: "bg-pink", to: "/app" },
-  { k: "f3", d: "f3d", icon: Baby, bg: "bg-peach", to: "/app" },
-  { k: "f4", d: "f4d", icon: Sprout, bg: "bg-mint", to: "/app" },
-  { k: "f5", d: "f5d", icon: Salad, bg: "bg-peach", to: "/app" },
-  { k: "f6", d: "f6d", icon: NotebookPen, bg: "bg-lavender", to: "/app" },
+  { k: "f2", d: "f2d", icon: Salad, bg: "bg-peach", to: "/app" },
+  { k: "f3", d: "f3d", icon: ShieldCheck, bg: "bg-mint", to: "/data-protection" },
+  { k: "f4", d: "f4d", icon: MessageCircle, bg: "bg-pink", to: "/app" },
+  { k: "f5", d: "f5d", icon: MapPin, bg: "bg-mint", to: "/find-care" },
+  { k: "f6", d: "f6d", icon: Baby, bg: "bg-lavender", to: "/app" },
 ];
 
 export function Features() {

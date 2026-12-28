@@ -22,7 +22,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAppText } from "@/lib/app-copy";
 import { appSeo as seo } from "@/lib/seo";
 import { useI18n, type Lang } from "@/lib/i18n";
-import { isPublishable } from "@/lib/content";
+import { isPublishable, type ContentReview } from "@/lib/content";
+import { chunkReviewKey, effectiveReview } from "@/lib/content-reviews";
+import { usePublishedReviews } from "@/lib/live-reviews";
 import { formatDialNumber } from "@/lib/urgent-help";
 import {
   answerQuestion,
@@ -31,7 +33,12 @@ import {
   type Citation,
 } from "@/lib/assistant-engine";
 import { askAssistantServer, assistantServerStatus } from "@/lib/assistant.functions";
+import { assistantTopic, trackImpact } from "@/lib/track-impact";
 
+/** The sign-off item a cited section belongs to: its article, the nutrition guide or its document. */
+function citationKey(c: { doc_id: string; chunk_id: string }) {
+  return chunkReviewKey({ doc_id: c.doc_id, section_id: c.chunk_id.split("#")[1] ?? "" });
+}
 export const Route = createFileRoute("/app/assistant")({
   staticData: { sitemap: false },
   head: () =>
@@ -86,14 +93,29 @@ function Assistant() {
     const local = answerQuestion(trimmed, uiLang);
     if (!serverOn || local.kind === "crisis" || local.kind === "refusal") {
       setReply(local);
+      trackImpact({
+        event_type: "assistant_query_topic",
+        topic: assistantTopic(local),
+        language: local.lang,
+      });
     } else {
       setBusy(true);
       try {
         const result = await askServer({ data: { question: trimmed, uiLang } });
         setReply(result.reply);
+        trackImpact({
+          event_type: "assistant_query_topic",
+          topic: assistantTopic(result.reply),
+          language: result.reply.lang,
+        });
         setFellBack(result.served === "on_device" && result.reason !== "safety_layer");
       } catch {
         setReply(local);
+        trackImpact({
+          event_type: "assistant_query_topic",
+          topic: assistantTopic(local),
+          language: local.lang,
+        });
         setFellBack(true);
       } finally {
         setBusy(false);
@@ -252,6 +274,7 @@ function PrivacyBadge({ serverOn }: { serverOn: boolean }) {
 const tr = (lang: Lang, en: string, sw: string) => (lang === "sw" ? sw : en);
 
 function ReplyView({ reply }: { reply: AssistantReply }) {
+  const liveReviews = usePublishedReviews();
   const { lang } = reply;
   if (reply.kind === "crisis") {
     return (
@@ -342,11 +365,13 @@ function ReplyView({ reply }: { reply: AssistantReply }) {
       </div>
     );
   }
-  const leastReviewed = reply.citations.find((c) => !isPublishable(c.review)) ?? reply.citations[0];
+  const reviewOf = (c: Citation) => effectiveReview(c.review, citationKey(c), liveReviews);
+  const leastReviewed =
+    reply.citations.find((c) => !isPublishable(reviewOf(c))) ?? reply.citations[0];
   return (
     <article lang={lang} className="rounded-2xl border bg-card p-5">
       {leastReviewed && (
-        <ReviewNotice review={leastReviewed.review} variant="banner" className="mb-4" />
+        <ReviewNotice review={reviewOf(leastReviewed)} variant="banner" className="mb-4" />
       )}
       <div className="space-y-4">
         {reply.sections.map((s, i) => (
@@ -369,7 +394,7 @@ function ReplyView({ reply }: { reply: AssistantReply }) {
         ))}
       </div>
       <p className="mt-4 text-sm text-muted-foreground">{reply.disclaimer}</p>
-      <Sources citations={reply.citations} lang={lang} mode={reply.mode} />
+      <Sources citations={reply.citations} lang={lang} mode={reply.mode} reviewOf={reviewOf} />
       <ActionLinks links={reply.links} />
     </article>
   );
@@ -379,10 +404,12 @@ function Sources({
   citations,
   lang,
   mode,
+  reviewOf,
 }: {
   citations: Citation[];
   lang: Lang;
   mode: "on_device" | "server";
+  reviewOf: (c: Citation) => ContentReview;
 }) {
   return (
     <section className="mt-5 border-t pt-4">
@@ -408,7 +435,7 @@ function Sources({
             <span className="text-muted-foreground">({c.doc_id})</span>
             <p className="text-xs text-muted-foreground">
               {c.source_citation} ·{" "}
-              {isPublishable(c.review)
+              {isPublishable(reviewOf(c))
                 ? tr(lang, "Clinically reviewed", "Imekaguliwa kitabibu")
                 : tr(
                     lang,

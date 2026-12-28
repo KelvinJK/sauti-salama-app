@@ -13,6 +13,7 @@ import {
 import iFacility from "@/assets/sauti-icons/facility.svg";
 import { Button } from "@/components/ui/button";
 import { useAppText } from "@/lib/app-copy";
+import { useI18n } from "@/lib/i18n";
 import {
   facilityServices,
   facilityServiceCopy,
@@ -24,6 +25,8 @@ import {
   hasVerifiedProvenance,
   useFacilityDirectory,
 } from "@/lib/facility-directory";
+import { asTopic, trackImpact } from "@/lib/track-impact";
+import { zoneOfRegion } from "@/lib/impact";
 
 const ALL = "all";
 
@@ -33,6 +36,7 @@ const ALL = "all";
  */
 export function FacilityDirectory() {
   const text = useAppText();
+  const { lang } = useI18n();
   const [district, setDistrict] = useState(ALL);
   const [service, setService] = useState<FacilityService | typeof ALL>(ALL);
   const [query, setQuery] = useState("");
@@ -190,7 +194,16 @@ export function FacilityDirectory() {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={bodyId}
-                onClick={() => setOpen(isOpen ? null : f.id)}
+                onClick={() => {
+                  if (!isOpen)
+                    trackImpact({
+                      event_type: "facility_viewed",
+                      topic: service === ALL ? undefined : asTopic(service),
+                      region: zoneOfRegion(f.region),
+                      language: lang,
+                    });
+                  setOpen(isOpen ? null : f.id);
+                }}
                 className="flex w-full items-center gap-3.5 rounded-[18px] p-3.5 text-left focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
               >
                 <img

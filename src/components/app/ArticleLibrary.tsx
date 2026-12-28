@@ -2,6 +2,8 @@ import { useId, useMemo, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { articles, isPublishable, type Article } from "@/lib/content";
 import { ReviewNotice } from "@/components/ReviewNotice";
+import { effectiveReview } from "@/lib/content-reviews";
+import { usePublishedReviews } from "@/lib/live-reviews";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import cycle from "@/assets/sauti-icons/feature-cycle.svg";
@@ -9,6 +11,7 @@ import reproductive from "@/assets/sauti-icons/feature-reproductive.svg";
 import pregnancy from "@/assets/sauti-icons/feature-pregnancy.svg";
 import child from "@/assets/sauti-icons/feature-child.svg";
 import nutrition from "@/assets/sauti-icons/feature-nutrition.svg";
+import { trackImpact } from "@/lib/track-impact";
 
 type Topic = Article["topic"];
 
@@ -35,6 +38,7 @@ export function ArticleLibrary() {
   const text = (en: string, sw: string) => (lang === "sw" ? sw : en);
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<Topic | "all">("all");
+  const liveReviews = usePublishedReviews();
   const [open, setOpen] = useState<string | null>(null);
   const searchId = useId();
 
@@ -121,7 +125,10 @@ export function ArticleLibrary() {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={bodyId}
-                  onClick={() => setOpen(isOpen ? null : a.slug)}
+                  onClick={() => {
+                    if (!isOpen) trackImpact({ event_type: "learn_view", topic: a.topic, language: lang });
+                    setOpen(isOpen ? null : a.slug);
+                  }}
                   className="flex w-full items-center gap-3.5 rounded-[18px] p-3.5 text-left focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
                 >
                   <span
@@ -138,7 +145,9 @@ export function ArticleLibrary() {
                     </span>
                     <span className="mt-1 block text-[13px] text-muted-foreground">
                       {text(`${minutes(a)} min`, `Dakika ${minutes(a)}`)} ·{" "}
-                      {isPublishable(a.review) ? text("Clinically reviewed", "Imekaguliwa kitabibu") : t("review_pending")}
+                      {isPublishable(effectiveReview(a.review, { type: "article", id: a.slug }, liveReviews))
+                        ? text("Clinically reviewed", "Imekaguliwa kitabibu")
+                        : t("review_pending")}
                     </span>
                   </span>
                   <ChevronDown
@@ -150,7 +159,7 @@ export function ArticleLibrary() {
                   />
                 </button>
                 <div id={bodyId} hidden={!isOpen} className="px-4 pb-5 md:px-5">
-                  <ReviewNotice review={a.review} variant="banner" className="mb-3" />
+                  <ReviewNotice review={a.review} contentKey={{ type: "article", id: a.slug }} variant="banner" className="mb-3" />
                   <p className="text-[15px] font-semibold text-foreground">{a.summary[lang]}</p>
                   <div className="mt-3 space-y-3 text-base leading-relaxed">
                     {a.body[lang].map((p) => (

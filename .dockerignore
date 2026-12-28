@@ -8,3 +8,9 @@ dist
 .DS_Store
 .vscode
 .idea
+
+# Not needed in the image
+docs/qa
+coverage
+.env.*
+!.env.example

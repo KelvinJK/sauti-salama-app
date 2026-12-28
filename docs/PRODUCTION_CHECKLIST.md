@@ -21,13 +21,14 @@ its own Supabase project. `VITE_` values are compiled into the browser bundle an
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Yes | `sb_publishable_…` — public by design, protected by row-level security |
 | `SUPABASE_URL` | Yes | Same as `VITE_SUPABASE_URL`, for server functions |
 | `SUPABASE_PUBLISHABLE_KEY` | Yes | Same as `VITE_SUPABASE_PUBLISHABLE_KEY` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Yes | `sb_secret_…` — **Production only, Sensitive.** Account deletion only. Never `VITE_`, never Preview |
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | `sb_secret_…` — **Production only, Sensitive.** Account deletion and writing the anonymous impact counts. Never `VITE_`, never Preview |
 | `VITE_SAUTI_API_URL` | Optional | External courses API. Unset: the app shows its built-in library with no errors |
 | `VITE_ENABLE_PHONE_AUTH` | Optional | `true` shows the Phone + SMS code tab on `/auth`. Turn on **only after** §3 Phone is done |
 | `VITE_MMAMA_NUMBER` | Optional | m-mama's public number, once confirmed with the programme. Unset: shown as "number pending" |
 | `VITE_ASSISTANT_SERVER_RAG` | Optional | `true` offers signed-in users opt-in server answers. Needs `LLM_API_KEY` |
 | `LLM_API_KEY` (or `ANTHROPIC_API_KEY`) | Optional | **Sensitive.** Only for the opt-in assistant answers. Questions go to Anthropic (USA): keep `/privacy` accurate |
 | `LLM_MODEL` | Optional | Defaults to `claude-opus-5-5` |
+| `VITE_SEASONAL_THEME` | Optional | `none` hides holiday graphics, `december` always shows them; unset shows them in December only |
 
 After changing a `VITE_` variable, redeploy: it is baked in at build time.
 
@@ -42,6 +43,7 @@ npm run ingest:context       # with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY set
 ```
 
 - [x] Migrations through `20261221000003_knowledge_base.sql` applied to production (2026-12-21)
+- [ ] `20261222000001_reviews_and_impact.sql` (clinician sign-offs, anonymous impact counts)
 - [x] Knowledge base ingested (6 documents, 25 sections)
 - [ ] Security Advisor shows no function or RLS warnings
 - [ ] `POST https://<ref>.supabase.co/rest/v1/rpc/has_role` returns 404
@@ -76,8 +78,11 @@ npm run ingest:context       # with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY set
 
 - [ ] A licensed Tanzanian clinician reviews the health library, danger signs, nutrition dataset and
       `docs/context/` knowledge base; a native Kiswahili speaker reviews the Kiswahili
-- [ ] Flip each reviewed item to `review_status: "approved"` with `reviewer_name`, `reviewer_license`,
-      `reviewed_at`, `next_review_date` (then `npm run ingest:context` for the knowledge base)
+- [ ] Give each reviewer the `clinician` role (SQL editor, service role):
+      `insert into public.user_roles (user_id, role) values ('<user uuid>', 'clinician');`
+      Confirm their registration (MCT, TNMC or TFNC) before you do
+- [ ] Reviewers sign off at `/app/admin-review`. An approval shows as "Clinically reviewed" across the app
+      straight away, with no deploy; it lapses on its next review date (default 12 months)
 - [ ] Until then every item shows "Pilot content: not yet clinically reviewed" — leave it on
 
 ## 6. Vercel project
@@ -98,9 +103,4 @@ npm run ingest:context       # with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY set
 
 ## 8. Self-hosting instead of Vercel
 
-```bash
-cp .env.example .env      # production values
-docker compose up -d --build
-```
-
-Add `proxy_set_header X-Forwarded-Host $host;` to `nginx/sauti-salama.conf`.
+See `docs/SELF_HOSTING_MIGRATION.md`.

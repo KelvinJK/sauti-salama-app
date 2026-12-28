@@ -39,7 +39,7 @@ function Nutrition() {
         {nutritionArticles.map((a) => (
           <article key={a.slug} className="rounded-lg border bg-card p-6">
             <BookOpen className="mb-5 text-primary" />
-            <ReviewNotice review={a.review} />
+            <ReviewNotice review={a.review} contentKey={{ type: "article", id: a.slug }} />
             <h2 className="mt-2 text-xl font-bold">{a.title[lang]}</h2>
             <p className="my-4 text-sm text-muted-foreground">{a.summary[lang]}</p>
             <details>

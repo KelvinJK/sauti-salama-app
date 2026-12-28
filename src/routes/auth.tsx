@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Mail, LockKeyhole, ArrowRight, Smartphone } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { authClient } from "@/lib/repositories";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppText } from "@/lib/app-copy";
@@ -154,7 +154,7 @@ function Auth() {
       setError(text(parsed.error.en, parsed.error.sw));
       return;
     }
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await authClient.signInWithOtp({
       phone: parsed.e164,
       options: signup
         ? { shouldCreateUser: true, data: signupMetadata(birth, lang) }
@@ -171,7 +171,7 @@ function Auth() {
     try {
       if (method === "phone") await sendPhoneCode(false);
       else {
-        const { error } = await supabase.auth.resend({
+        const { error } = await authClient.resend({
           type: "signup",
           email,
           options: { emailRedirectTo: returnUrl() },
@@ -214,7 +214,7 @@ function Auth() {
         if (mode === "verify") {
           const parsed = normalizeTzPhone(phone);
           if (!parsed.ok) throw new Error("phone");
-          const { error } = await supabase.auth.verifyOtp({
+          const { error } = await authClient.verifyOtp({
             phone: parsed.e164,
             token: code.trim(),
             type: "sms",
@@ -233,7 +233,7 @@ function Auth() {
         return;
       }
       if (mode === "reset") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        const { error } = await authClient.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
@@ -245,7 +245,7 @@ function Auth() {
           ),
         );
       } else if (mode === "verify") {
-        const { error } = await supabase.auth.verifyOtp({
+        const { error } = await authClient.verifyOtp({
           email,
           token: code.trim(),
           type: "email",
@@ -261,7 +261,7 @@ function Auth() {
         }
         await goOn();
       } else if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await authClient.signUp({
           email,
           password,
           options: { emailRedirectTo: returnUrl(), data: signupMetadata(birth, lang) },
@@ -270,7 +270,7 @@ function Auth() {
         if (data.session) await goOn();
         else emailCodeSent();
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await authClient.signInWithPassword({ email, password });
         if (error?.code === "email_not_confirmed") {
           setBusy(false);
           await resendCode();
@@ -337,7 +337,7 @@ function Auth() {
     clear();
     setBusy(true);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { error } = await authClient.signInWithOAuth({
         provider,
         options: { redirectTo: returnUrl() },
       });

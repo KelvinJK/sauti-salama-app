@@ -85,7 +85,7 @@ function Learn() {
                 <p className="text-xs font-bold uppercase tracking-wider text-secondary-ink">{a.topic}</p>
                 <h3 className="mt-2 text-lg font-bold">{a.title[lang]}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{a.summary[lang]}</p>
-                <ReviewNotice review={a.review} className="mt-4" />
+                <ReviewNotice review={a.review} contentKey={{ type: "article", id: a.slug }} className="mt-4" />
               </div>
             </Link>
           ))}

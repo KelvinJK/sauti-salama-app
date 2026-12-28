@@ -7,7 +7,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Download, Trash2, LogOut, Save, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import { supabase } from '@/integrations/supabase/client';
+import { authClient } from '@/lib/repositories';
 import { useAppAuth } from '@/components/app/AuthProvider';
 import { PageTitle } from '@/components/app/AppShell';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ const profile=useQuery({queryKey:['profile',user?.id],queryFn:()=>read(),enabled
 const [name,setName]=useState(''),[birth,setBirth]=useState(''),[accepted,setAccepted]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[deleting,setDeleting]=useState(false),[confirmation,setConfirmation]=useState('');
 useEffect(()=>{if(profile.data){setName(profile.data.display_name);setBirth(profile.data.birth_date??'');setAccepted(!!profile.data.terms_accepted_at);}},[profile.data]);
 async function submit(e:FormEvent){e.preventDefault();setError('');if(!isAdult(birth)||!accepted){setError(text('Registration requires age 18 or older and acceptance of the terms.','Usajili unahitaji miaka 18 au zaidi na kukubali masharti.'));return;}setBusy(true);try{await save({data:{display_name:name,language:lang,birth_date:birth,acceptTerms:true}});await profile.refetch();toast.success(text('Profile saved','Wasifu umehifadhiwa'));}catch{setError(text('Profile was not saved. Please try again.','Wasifu haujahifadhiwa. Jaribu tena.'));}finally{setBusy(false);}}
-async function signOut(){await queryClient.cancelQueries();queryClient.clear();await supabase.auth.signOut();await navigate({to:'/auth',replace:true});}
+async function signOut(){await queryClient.cancelQueries();queryClient.clear();await authClient.signOut();await navigate({to:'/auth',replace:true});}
 async function exportData(){setBusy(true);setError('');try{const data=await download();const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='sautisalama-private-records.json';a.click();URL.revokeObjectURL(url);}catch{setError(text('Export could not be prepared.','Upakuaji haukuandaliwa.'));}finally{setBusy(false);}}
 async function erase(){setBusy(true);setError('');try{await remove({data:{confirmation:'DELETE'}});if(user)await wipeDeviceVault(user.id).catch(()=>undefined);await signOut();}catch{setError(text('Account could not be deleted. Please try again.','Akaunti haikufutwa. Jaribu tena.'));}finally{setBusy(false);}}
 if(loading)return <p role="status">{text('Loading…','Inapakia…')}</p>;

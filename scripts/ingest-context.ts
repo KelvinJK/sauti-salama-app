@@ -16,6 +16,7 @@ import {
   parseContextMarkdown,
   type ParsedContext,
 } from "../src/lib/knowledge-base/parse.ts";
+import { knowledgeRepo } from "../src/lib/repositories/knowledge.ts";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const contextDir = join(root, "docs/context");
@@ -64,49 +65,8 @@ async function upsert(parsed: ParsedContext[]) {
     return;
   }
   const supabase = createClient(url, key, { auth: { persistSession: false } });
-  const docs = parsed.map(({ document: d }) => ({
-    id: d.doc_id,
-    topic: d.topic,
-    title_en: d.title.en,
-    title_sw: d.title.sw,
-    source_citation: d.source_citation,
-    review_status: d.review.review_status,
-    reviewer_name: d.review.reviewer_name ?? null,
-    reviewer_license: d.review.reviewer_license ?? null,
-    reviewed_at: d.review.reviewed_at ?? null,
-    next_review_date: d.review.next_review_date ?? null,
-  }));
-  const chunks = parsed.flatMap((p) =>
-    p.chunks.map((c) => ({
-      id: c.id,
-      doc_id: c.doc_id,
-      section_id: c.section_id,
-      topic: c.topic,
-      title_en: c.title.en,
-      title_sw: c.title.sw,
-      body_en: c.body.en,
-      body_sw: c.body.sw,
-      keywords: c.keywords,
-      source_citation: c.source_citation,
-      review_status: c.review.review_status,
-    })),
-  );
-  const d = await supabase.from("knowledge_documents").upsert(docs, { onConflict: "id" });
-  if (d.error) throw new Error(`knowledge_documents: ${d.error.message}`);
-  const c = await supabase.from("knowledge_chunks").upsert(chunks, { onConflict: "id" });
-  if (c.error) throw new Error(`knowledge_chunks: ${c.error.message}`);
-  // Remove sections that no longer exist in the context files.
-  const keep = chunks.map((x) => x.id);
-  const del = await supabase
-    .from("knowledge_chunks")
-    .delete()
-    .in(
-      "doc_id",
-      docs.map((x) => x.id),
-    )
-    .not("id", "in", `(${keep.map((id) => `"${id}"`).join(",")})`);
-  if (del.error) throw new Error(`knowledge_chunks cleanup: ${del.error.message}`);
-  console.log(`Supabase: upserted ${docs.length} documents and ${chunks.length} chunks.`);
+  const { documents, chunks } = await knowledgeRepo.upsertCorpus(supabase, parsed);
+  console.log(`Supabase: upserted ${documents} documents and ${chunks} chunks.`);
 }
 
 const parsed = load();

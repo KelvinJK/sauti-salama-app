@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      content_reviews: {
+        Row: {
+          id: string
+          content_type: string
+          content_id: string
+          review_status: string
+          reviewer_name: string
+          reviewer_license: string
+          source_citation: string
+          review_notes: string | null
+          reviewed_at: string
+          next_review_date: string | null
+          reviewed_by: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          content_type: string
+          content_id: string
+          review_status: string
+          reviewer_name: string
+          reviewer_license: string
+          source_citation: string
+          review_notes?: string | null
+          reviewed_at?: string
+          next_review_date?: string | null
+          reviewed_by?: string | null
+          created_at?: string
+        }
+        Update: never
+        Relationships: []
+      }
+      impact_events: {
+        Row: {
+          id: number
+          event_type: string
+          topic: string | null
+          region: string | null
+          language: string
+          created_date: string
+        }
+        Insert: {
+          event_type: string
+          topic?: string | null
+          region?: string | null
+          language: string
+          created_date?: string
+        }
+        Update: never
+        Relationships: []
+      }
       facilities: {
         Row: {
           address: string
@@ -234,6 +285,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      impact_summary: {
+        Args: { from_date: string; to_date: string }
+        Returns: { created_date: string; event_type: string; topic: string | null; region: string | null; language: string; events: number }[]
+      }
+      published_content_reviews: {
+        Args: never
+        Returns: { content_type: string; content_id: string; review_status: string; reviewer_name: string; reviewer_license: string; source_citation: string; reviewed_at: string; next_review_date: string | null }[]
+      }
       has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
       registered_adult: { Args: never; Returns: boolean }
     }

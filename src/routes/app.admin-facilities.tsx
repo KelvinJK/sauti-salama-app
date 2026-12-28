@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { useAppText } from '@/lib/app-copy';
 import { useAppAuth } from '@/components/app/AuthProvider';
 import { appSeo as seo } from '@/lib/seo';
-import { supabase } from '@/integrations/supabase/client';
+import { facilitiesRepo } from '@/lib/repositories';
 import { hasRole } from '@/lib/admin.functions';
 import { facilitySchema, facilityServices, facilityServiceCopy, type Facility, type FacilityService } from '@/lib/facilities';
 
@@ -42,9 +42,7 @@ function AdminFacilities() {
     enabled: role === true,
     queryFn: async () => {
       // Admin policy allows reading unverified rows too.
-      const { data, error } = await supabase.from('facilities').select('*').order('created_at', { ascending: false });
-      if (error) throw error;
-      return data as Facility[];
+      return (await facilitiesRepo.listAll()) as Facility[];
     },
   });
 
@@ -58,8 +56,7 @@ function AdminFacilities() {
       if (form.verified && !provenanceReady) throw new Error(text('Add who checked the details and how before marking them verified.', 'Ongeza aliyethibitisha taarifa na jinsi alivyothibitisha kabla ya kuweka alama ya kuthibitishwa.'));
       const parsed = facilitySchema.safeParse(form.verified ? { ...form, ...provenance() } : form);
       if (!parsed.success) throw new Error(text('Fill in the name, district, region and at least one service.', 'Jaza jina, wilaya, mkoa na angalau huduma moja.'));
-      const { error } = await supabase.from('facilities').insert(parsed.data);
-      if (error) throw new Error(text('The facility was not saved. Please try again.', 'Kituo hakikuhifadhiwa. Tafadhali jaribu tena.'));
+      await facilitiesRepo.insert(parsed.data).catch(() => { throw new Error(text('The facility was not saved. Please try again.', 'Kituo hakikuhifadhiwa. Tafadhali jaribu tena.')); });
     },
     onSuccess: () => { setForm(emptyForm); setFormError(''); refresh(); toast.success(text('Facility saved.', 'Kituo kimehifadhiwa.')); },
     onError: (e) => setFormError(e instanceof Error ? e.message : text('The facility was not saved.', 'Kituo hakikuhifadhiwa.')),
@@ -68,8 +65,7 @@ function AdminFacilities() {
   const setVerified = useMutation({
     mutationFn: async ({ id, verified }: { id: string; verified: boolean }) => {
       const update = verified ? { verified, ...provenance() } : { verified, verified_at: null, verified_by: null, verification_source: null };
-      const { error } = await supabase.from('facilities').update(update).eq('id', id);
-      if (error) throw new Error(text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.'));
+      await facilitiesRepo.update(id, update).catch(() => { throw new Error(text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.')); });
     },
     onSuccess: () => refresh(),
     onError: (e) => toast.error(e instanceof Error ? e.message : text('The change was not saved.', 'Mabadiliko hayakuhifadhiwa.')),
@@ -77,8 +73,7 @@ function AdminFacilities() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from('facilities').delete().eq('id', id);
-      if (error) throw new Error(text('The facility was not deleted.', 'Kituo hakikufutwa.'));
+      await facilitiesRepo.remove(id).catch(() => { throw new Error(text('The facility was not deleted.', 'Kituo hakikufutwa.')); });
     },
     onSuccess: () => refresh(),
     onError: (e) => toast.error(e instanceof Error ? e.message : text('The facility was not deleted.', 'Kituo hakikufutwa.')),

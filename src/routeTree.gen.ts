@@ -29,6 +29,8 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppAdminContactRouteImport } from './routes/app.admin-contact'
 import { Route as AppAdminCoursesRouteImport } from './routes/app.admin-courses'
 import { Route as AppAdminFacilitiesRouteImport } from './routes/app.admin-facilities'
+import { Route as AppAdminImpactRouteImport } from './routes/app.admin-impact'
+import { Route as AppAdminReviewRouteImport } from './routes/app.admin-review'
 import { Route as AppAntenatalRouteImport } from './routes/app.antenatal'
 import { Route as AppAssistantRouteImport } from './routes/app.assistant'
 import { Route as AppCareRouteImport } from './routes/app.care'
@@ -152,6 +154,16 @@ const AppAdminCoursesRoute = AppAdminCoursesRouteImport.update({
 const AppAdminFacilitiesRoute = AppAdminFacilitiesRouteImport.update({
   id: '/admin-facilities',
   path: '/admin-facilities',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminImpactRoute = AppAdminImpactRouteImport.update({
+  id: '/admin-impact',
+  path: '/admin-impact',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdminReviewRoute = AppAdminReviewRouteImport.update({
+  id: '/admin-review',
+  path: '/admin-review',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAntenatalRoute = AppAntenatalRouteImport.update({
@@ -296,6 +308,8 @@ export interface FileRoutesByFullPath {
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
+  '/app/admin-impact': typeof AppAdminImpactRoute
+  '/app/admin-review': typeof AppAdminReviewRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/care': typeof AppCareRoute
@@ -341,6 +355,8 @@ export interface FileRoutesByTo {
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
+  '/app/admin-impact': typeof AppAdminImpactRoute
+  '/app/admin-review': typeof AppAdminReviewRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/care': typeof AppCareRoute
@@ -388,6 +404,8 @@ export interface FileRoutesById {
   '/app/admin-contact': typeof AppAdminContactRoute
   '/app/admin-courses': typeof AppAdminCoursesRoute
   '/app/admin-facilities': typeof AppAdminFacilitiesRoute
+  '/app/admin-impact': typeof AppAdminImpactRoute
+  '/app/admin-review': typeof AppAdminReviewRoute
   '/app/antenatal': typeof AppAntenatalRoute
   '/app/assistant': typeof AppAssistantRoute
   '/app/care': typeof AppCareRoute
@@ -436,6 +454,8 @@ export interface FileRouteTypes {
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
+    | '/app/admin-impact'
+    | '/app/admin-review'
     | '/app/antenatal'
     | '/app/assistant'
     | '/app/care'
@@ -481,6 +501,8 @@ export interface FileRouteTypes {
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
+    | '/app/admin-impact'
+    | '/app/admin-review'
     | '/app/antenatal'
     | '/app/assistant'
     | '/app/care'
@@ -527,6 +549,8 @@ export interface FileRouteTypes {
     | '/app/admin-contact'
     | '/app/admin-courses'
     | '/app/admin-facilities'
+    | '/app/admin-impact'
+    | '/app/admin-review'
     | '/app/antenatal'
     | '/app/assistant'
     | '/app/care'
@@ -718,6 +742,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminFacilitiesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/admin-impact': {
+      id: '/app/admin-impact'
+      path: '/admin-impact'
+      fullPath: '/app/admin-impact'
+      preLoaderRoute: typeof AppAdminImpactRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/admin-review': {
+      id: '/app/admin-review'
+      path: '/admin-review'
+      fullPath: '/app/admin-review'
+      preLoaderRoute: typeof AppAdminReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/antenatal': {
       id: '/app/antenatal'
       path: '/antenatal'
@@ -893,6 +931,8 @@ interface AppRouteChildren {
   AppAdminContactRoute: typeof AppAdminContactRoute
   AppAdminCoursesRoute: typeof AppAdminCoursesRoute
   AppAdminFacilitiesRoute: typeof AppAdminFacilitiesRoute
+  AppAdminImpactRoute: typeof AppAdminImpactRoute
+  AppAdminReviewRoute: typeof AppAdminReviewRoute
   AppAntenatalRoute: typeof AppAntenatalRoute
   AppAssistantRoute: typeof AppAssistantRoute
   AppCareRoute: typeof AppCareRoute
@@ -920,6 +960,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminContactRoute: AppAdminContactRoute,
   AppAdminCoursesRoute: AppAdminCoursesRoute,
   AppAdminFacilitiesRoute: AppAdminFacilitiesRoute,
+  AppAdminImpactRoute: AppAdminImpactRoute,
+  AppAdminReviewRoute: AppAdminReviewRoute,
   AppAntenatalRoute: AppAntenatalRoute,
   AppAssistantRoute: AppAssistantRoute,
   AppCareRoute: AppCareRoute,

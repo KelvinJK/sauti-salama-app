@@ -3,7 +3,7 @@ import type { User } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
-import { supabase } from '@/integrations/supabase/client';
+import { authClient } from '@/lib/repositories';
 import { readProfile, saveProfile } from '@/lib/app.functions';
 import { pendingRegistration } from '@/lib/auth-signup';
 
@@ -17,7 +17,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let alive = true;
     let subscription: { unsubscribe: () => void } | undefined;
     try {
-      const authListener = supabase.auth.onAuthStateChange((event, session) => {
+      const authListener = authClient.onAuthStateChange((event, session) => {
         if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
         setUser(session?.user ?? null);
         setLoading(false);
@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
       });
       subscription = authListener.data.subscription;
-      void supabase.auth.getUser()
+      void authClient.getUser()
         .then(({ data }) => { if (alive) { setUser(data.user); setLoading(false); } })
         .catch(() => { if (alive) { setUser(null); setLoading(false); } });
     } catch {

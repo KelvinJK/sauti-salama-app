@@ -68,6 +68,14 @@ function Privacy() {
         )}
       </p>
 
+      <h2>{text("Anonymous usage counts", "Hesabu za matumizi zisizo na utambulisho")}</h2>
+      <p>
+        {text(
+          "To show partners and the Ministry how the app is used, we count a few actions: an article opened, a meal plan made, the type of answer the assistant gave, urgent help opened, a facility viewed, a referral note prepared. Each count holds only the action, its topic, a broad zone such as \u201cLake zone\u201d, and the app language. It holds no account, no IP address, no device details and nothing you typed, so it cannot be linked to you. Nothing is counted while you are offline, or if your browser sends Global Privacy Control or Do Not Track. Reports we share hide any count below 5.",
+          "Ili kuwaonyesha wadau na Wizara jinsi programu inavyotumika, tunahesabu vitendo vichache: makala iliyofunguliwa, mpango wa chakula uliotengenezwa, aina ya jibu la msaidizi, msaada wa dharura uliofunguliwa, kituo kilichotazamwa, dokezo la rufaa lililoandaliwa. Kila hesabu ina kitendo tu, mada yake, kanda pana kama \u201cKanda ya Ziwa\u201d, na lugha ya programu. Haina akaunti, anwani ya IP, taarifa za kifaa wala chochote ulichoandika, hivyo haiwezi kuhusishwa nawe. Hakuna kinachohesabiwa ukiwa nje ya mtandao, au kivinjari chako kikituma Global Privacy Control au Do Not Track. Ripoti tunazoshiriki huficha hesabu yoyote chini ya 5.",
+        )}
+      </p>
+
       <h2>{text("Where records are stored", "Mahali kumbukumbu zinapohifadhiwa")}</h2>
       <p>
         {text(
