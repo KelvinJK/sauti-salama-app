@@ -24,7 +24,7 @@ consent-based sharing process exists.
 
 | Data | Where | Who can read it |
 |---|---|---|
-| Email or phone number, password hash | Supabase Auth | The user; administrators of the Supabase project |
+| Email or phone number, password hash | `auth` tables in our own Postgres | The user; administrators of our server |
 | Profile: display name, language, birth date, terms acceptance time | `public.profiles` | Only the owner (row-level security) |
 | Health records: cycle, journal, mood check-ins, pregnancy, antenatal, postnatal, child, growth | `public.health_records` | Only the owner, and only after adult registration with consent |
 | Child meal planner: nutrition profile and weekly timetables | `public.child_nutrition_profiles`, `public.weekly_timetables` | Only the owner |
@@ -49,12 +49,12 @@ consent-based sharing process exists.
 
 | Item | Status | Where to change it |
 |---|---|---|
-| Database and auth | Supabase, EU (Ireland, `eu-west-1`) | — |
+| Database and sign-in | Our own server at Hostinger, United Kingdom | `selfhost/` |
 | Server functions | Vercel, Dublin (`dub1`) | `vite.config.ts` |
-| SMS codes (only if `VITE_ENABLE_PHONE_AUTH=true`) | SMS provider configured in Supabase | Supabase Auth → Phone |
+| SMS codes (only if `VITE_ENABLE_PHONE_AUTH=true`) | SMS provider configured in the sign-in service | `selfhost/docker-compose.yml` |
 | Optional assistant server answers (only if `VITE_ASSISTANT_SERVER_RAG=true` and the user opts in) | Question text sent to Anthropic, USA; never records | Vercel env |
-| PDPC registration as data controller | **Not yet granted** | `src/lib/compliance-status.ts` |
-| PDPC authorization for transfer outside Tanzania | **Not yet granted** | `src/lib/compliance-status.ts` |
+| PDPC registration as data controller | Granted (confirmed by the owner, 28 December 2026) | `src/lib/compliance-status.ts` |
+| PDPC authorization for transfer outside Tanzania | Granted (confirmed by the owner, 28 December 2026) | `src/lib/compliance-status.ts` |
 
 Keep `compliance-status.ts` truthful: the public pages read it directly.
 
@@ -75,7 +75,7 @@ Keep `compliance-status.ts` truthful: the public pages read it directly.
 - hashed build files (`/assets/*`), icons, the manifest and Google Fonts;
 - an allowlist of public app screens, fetched by the worker itself with `credentials: "omit"`.
 
-It never caches: anything from Supabase or another origin, server functions (`/_serverFn`), `/api`,
+It never caches: anything from the backend or another origin, server functions (`/_serverFn`), `/api`,
 `/auth`, `/reset-password`, non-GET requests, or live page responses. Private data stays in the encrypted
 IndexedDB vault or the authenticated session. Any change to `sw.js` needs a privacy review.
 
@@ -98,7 +98,7 @@ stored and no SMS is sent. A "discreet titles" option removes health details fro
 Tests: `src/test/privacy-and-export.test.ts` fails if a migration adds a user-owned table that the export
 does not include, and checks that the device wipe removes every vault entry.
 
-Deleted data may persist in Supabase's encrypted backups until they expire under the project's backup
+Deleted data may persist in our nightly database backups until they expire (14 days) under the backup
 retention.
 
 ## Anonymous impact counts
@@ -120,7 +120,6 @@ Six actions are counted for partner and Ministry reporting: `learn_view`, `nutri
 
 ## Open items
 
-- PDPC registration and cross-border transfer authorization (then update `compliance-status.ts`).
 - Legal review of `/privacy` and this document.
 - Licensed clinician sign-off for health content (`review_status`).
 - Custom SMTP so confirmation and reset emails reach users.

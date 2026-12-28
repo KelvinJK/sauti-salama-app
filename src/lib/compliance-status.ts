@@ -5,12 +5,12 @@ export type PdpcStep = "not_yet" | "applied" | "granted";
 
 export const COMPLIANCE = {
   /** Registration of Sauti Salama as a data controller with the PDPC. */
-  pdpcRegistration: "not_yet" as PdpcStep,
-  /** PDPC authorization to transfer personal data outside Tanzania (hosting in Ireland). */
-  crossBorderAuthorization: "not_yet" as PdpcStep,
+  pdpcRegistration: "granted" as PdpcStep,
+  /** PDPC authorization to transfer personal data outside Tanzania (hosting in the United Kingdom and Ireland). */
+  crossBorderAuthorization: "granted" as PdpcStep,
   /** Where account data is stored and processed. */
   hosting: {
-    database: "Supabase, European Union (Ireland, eu-west-1)",
+    database: "Sauti Salama's own server at Hostinger, United Kingdom",
     servers: "Vercel, Dublin, Ireland (dub1)",
   },
 } as const;

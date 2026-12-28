@@ -1,0 +1,31 @@
+# One address for the app: /auth/v1 is sign-in, /rest/v1 is the data API.
+{
+	admin off
+	auto_https off
+	# The web server in front runs on this machine; believe the visitor address it passes on.
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+:8080 {
+	handle_path /auth/v1/* {
+		# Rate limits count per visitor.
+		reverse_proxy auth:9999 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
+	handle_path /rest/v1/* {
+		reverse_proxy api:3000
+	}
+	# Email designs, read by the sign-in service.
+	handle_path /templates/* {
+		root * /templates
+		file_server
+	}
+	handle /health {
+		respond "ok" 200
+	}
+	handle {
+		respond "Not found" 404
+	}
+}
