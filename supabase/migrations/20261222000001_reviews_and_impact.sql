@@ -46,7 +46,9 @@ CREATE POLICY "Reviewers record their own decisions" ON public.content_reviews
   FOR INSERT TO authenticated
   WITH CHECK (private.is_reviewer() AND reviewed_by = auth.uid() AND reviewed_at = CURRENT_DATE);
 
-REVOKE ALL ON public.content_reviews FROM anon;
+-- Supabase grants every privilege on new tables by default. TRUNCATE ignores row-level security,
+-- so take them all back before granting only what reviewers need.
+REVOKE ALL ON public.content_reviews FROM anon, authenticated;
 GRANT SELECT, INSERT ON public.content_reviews TO authenticated;
 
 -- The current review of every item, for everyone (the app shows it under each article).

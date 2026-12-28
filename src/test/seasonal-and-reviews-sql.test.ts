@@ -32,7 +32,7 @@ describe("content_reviews audit table", () => {
   it("is append-only: no update or delete policy, and no update/delete grant", () => {
     expect(section).not.toMatch(/FOR (UPDATE|DELETE|ALL)/);
     expect(section).toMatch(/GRANT SELECT, INSERT ON public\.content_reviews TO authenticated/);
-    expect(section).toMatch(/REVOKE ALL ON public\.content_reviews FROM anon/);
+    expect(section).toMatch(/REVOKE ALL ON public\.content_reviews FROM anon, authenticated;/);
   });
 
   it("only admins and clinicians record decisions, as themselves, dated today", () => {
